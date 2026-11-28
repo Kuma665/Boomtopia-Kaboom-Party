@@ -369,7 +369,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Archipel</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff" hidden><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-11-28c-r187</div>
+    <div id="ver">v2026-11-28d-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -1103,7 +1103,7 @@ function trackTick(off,dk,tn){ /* aus musicTick: Zielwert setzen */
 function trackRun(){ /* eigener Takt, weil musicTick bei angehaltenem Ton nicht läuft */
   if(!TRKA)return;const on=AC&&AC.state==='running'&&!muted;
   if(!on){if(!TRKA.paused)TRKA.pause();trkV=0;return;}
-  const g=trkT*trkDk*.8*VOL.m;trkV+=(g-trkV)*(trkDk<1?.5:.2);TRKA.volume=Math.max(0,Math.min(1,trkV));
+  const g=trkT*trkDk*.28*VOL.m;trkV+=(g-trkV)*(trkDk<1?.5:.2);TRKA.volume=Math.max(0,Math.min(1,trkV));
   if(TRKA.paused)TRKA.play().catch(()=>{});
 }
 let mTimer=null;
@@ -1365,8 +1365,10 @@ function addHat(parent,kind,team,a){
   }
   parent.add(h);
 }
+/* Raupe immer grün (Körper + Ärmchen); Teamfarbe bleibt an Ringen, Beinchen, Fühlern */
+const RAUPE_G=0x86cf4c;
 function buildWorm(team,g){
-  const skin=new THREE.MeshToonMaterial({color:team.skin,gradientMap:toonG});
+  const skin=new THREE.MeshToonMaterial({color:RAUPE_G,gradientMap:toonG});
   const lo=new THREE.Mesh(SPH,skin);lo.position.y=0.5;lo.scale.set(0.58,0.55,0.58);g.add(lo);
   const up=new THREE.Mesh(SPH,skin);up.position.y=1.12;up.scale.set(0.5,0.5,0.5);g.add(up);
   const hg=new THREE.Group();g.add(hg);
@@ -1375,8 +1377,8 @@ function buildWorm(team,g){
     const e=new THREE.Mesh(SPH,white);e.position.set(sx*0.19,1.2,-0.4);e.scale.setScalar(0.2);hg.add(e);blink.push(e);
     const p=new THREE.Mesh(SPH,black);p.position.set(sx*0.19,1.2,-0.58);p.scale.setScalar(0.09);hg.add(p);blink.push(p);const hl=new THREE.Mesh(SPH,new THREE.MeshBasicMaterial({color:0xffffff}));hl.position.set(sx*0.19+0.03,1.25,-0.64);hl.scale.setScalar(0.035);hg.add(hl);blink.push(hl);
   }
-  const ra=new THREE.Group();ra.position.set(.62,.8,0);ra.add(pm(SPH,team.skin,0,-.2,0,.1,.24,.1,1.1));ra.add(pm(SPH,team.skin,0,-.45,0,.15,.15,.15,1.1));g.add(ra);
-  g.add(pm(SPH,team.skin,-.62,.6,0,.1,.24,.1,1.1));g.add(pm(SPH,team.skin,-.62,.35,0,.15,.15,.15,1.1));
+  const ra=new THREE.Group();ra.position.set(.62,.8,0);ra.add(pm(SPH,RAUPE_G,0,-.2,0,.1,.24,.1,1.1));ra.add(pm(SPH,RAUPE_G,0,-.45,0,.15,.15,.15,1.1));g.add(ra);
+  g.add(pm(SPH,RAUPE_G,-.62,.6,0,.1,.24,.1,1.1));g.add(pm(SPH,RAUPE_G,-.62,.35,0,.15,.15,.15,1.1));
   const tail=new THREE.Mesh(SPH,skin);tail.position.set(0,.22,.38);tail.scale.set(.36,.3,.4);g.add(tail);
   /* Raupe: zweites Schwanzsegment, Ringe in Teamfarbe, Stummelbeinchen, Fühler mit Kugeln */
   const tail2=new THREE.Mesh(SPH,skin);tail2.position.set(0,.16,.78);tail2.scale.set(.25,.21,.27);g.add(tail2);
