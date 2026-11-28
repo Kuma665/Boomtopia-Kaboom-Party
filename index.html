@@ -369,7 +369,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Archipel</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff" hidden><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-11-28-r187</div>
+    <div id="ver">v2026-11-28b-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -828,7 +828,7 @@ function audio(){
     MASTER=AC.createGain();MASTER.gain.value=.9*VOL.s;MASTER.connect(comp);comp.connect(AC.destination);
     MUS=AC.createGain();MUS.gain.value=0.16;MBUS=AC.createGain();MBUS.gain.value=.9*VOL.m;MLP=AC.createBiquadFilter();MLP.type='lowpass';MLP.frequency.value=18000;MBUS.connect(MLP);MLP.connect(comp);MUS.connect(MBUS);{const dl=AC.createDelay(1),fb=AC.createGain(),wet=AC.createGain();dl.delayTime.value=60/132*0.75;fb.gain.value=0.3;wet.gain.value=0.35;MUS.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(MBUS);}
     NBUF=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NBUF.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    initReverb();initBed();startMusic();startAmbient();
+    initReverb();initBed();startMusic();startAmbient();loadTrack();
   }catch(e){}}
   if(AC&&AC.state==='suspended')AC.resume();return AC;
 }
@@ -1022,8 +1022,10 @@ let tnS=0;
 function musicTick(){
   if(!AC||AC.state!=='running')return;
   let off=muted;try{off=off||paused;}catch(e){}
-  {const f=paused?450:(st.mode==='play'&&(st.fpk||0)>.3)?2200:18000,dk=st.duck>0?(st.duck-=.08,.4):1;MLP.frequency.setTargetAtTime(f,AC.currentTime,.12);MUS.gain.setTargetAtTime((st.mode==='over'?0.03:0.16)*dk,AC.currentTime,dk<1?.03:.35);}
+  const dk=st.duck>0?(st.duck-=.08,.4):1;
+  {const f=paused?450:(st.mode==='play'&&(st.fpk||0)>.3)?2200:18000;MLP.frequency.setTargetAtTime(f,AC.currentTime,.12);MUS.gain.setTargetAtTime((st.mode==='over'?0.03:0.16)*dk,AC.currentTime,dk<1?.03:.35);}
   tnS+=(tension()-tnS)*.08;const tn=tnS; /* weich ein- und ausblenden */
+  trackTick(muted,dk,tn);
   if(BEDG){const T=AC.currentTime,calm=st.mode==='over'?.006:.012;
     BEDG.gain.setTargetAtTime(off?0:calm+tn*.085,T,.7);
     BEDF.frequency.setTargetAtTime(300+tn*950,T,.8);
@@ -1031,8 +1033,10 @@ function musicTick(){
   const dt=60/[132,96,104,80][THEME]/2/(1+tn*.2);
   if(mNext<AC.currentTime)mNext=AC.currentTime+0.05;
   while(mNext<AC.currentTime+0.3){
-    if(!off&&THEME>0)themeMusic(mStep%64,mNext,dt);
-    if(!off&&THEME===0){
+    /* Erzeugte Landschafts-Musik nur noch als Ersatz, falls das Musikstück nicht geladen werden konnte */
+    const gen=!TRKB;
+    if(!off&&gen&&THEME>0)themeMusic(mStep%64,mNext,dt);
+    if(!off&&gen&&THEME===0){
       const s=mStep%64,i=s%8,bar=s>>3,r=M_ROOT[bar],t=mNext,B=bar>=4;
       if(i===0||i===4){voice(t,mf(r),mf(r),dt*1.8,'triangle',0.9,MUS);voice(t,120,45,0.12,'sine',0.9,MUS);}
       if(i===2||i===6){voice(t,mf(r+7),mf(r+7),dt*0.8,'triangle',0.5,MUS);nz(t,0.1,0.35,'highpass',2500,null,MUS);}
@@ -1084,6 +1088,19 @@ function ambTick(){
   if(stars.visible&&!off&&Math.random()<.55){const t=AC.currentTime,b=4200+Math.random()*500;for(let i=0;i<3;i++)voice(t+i*.07,b,b,.045,'sine',.012);}
   AMB.gain.setTargetAtTime(off?0:0.03+w*0.07+rainA*.05,AC.currentTime,0.3);
   AF.Q.value=0.7+w;
+}
+/* Musikstück (Datei, Schleife) über TRKG -> MBUS: Musik-Regler, Stumm und Pause-Dumpfung (MLP) wirken mit */
+const MUS_FILE='alex_besss-cartoon-battle-445629.mp3?v=1';let TRKG=null,TRKB=null;
+function loadTrack(){
+  if(TRKG||!AC)return;TRKG=AC.createGain();TRKG.gain.value=0;TRKG.connect(MBUS);
+  fetch(MUS_FILE).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{
+    TRKB=AC.createBufferSource();TRKB.buffer=buf;TRKB.loop=true;TRKB.connect(TRKG);TRKB.start();
+  }).catch(()=>{TRKB=null;}); /* Fehlt die Datei: keine Musik, Spiel läuft weiter */
+}
+function trackTick(off,dk,tn){
+  if(!TRKG)return;const T=AC.currentTime;let pz=false;try{pz=paused;}catch(e){}
+  const v=off?0:pz?.25:st.mode==='over'?.3:(1-tn*.25); /* Pause leise + dumpf, Spannung etwas zurück, damit Herzschlag hörbar */
+  TRKG.gain.setTargetAtTime(v*.8*dk,T,dk<1?.03:.35);
 }
 let mTimer=null;
 function startMusic(){if(!mTimer){mNext=0;mTimer=setInterval(()=>{try{musicTick();}catch(e){}},80);}}
@@ -4008,7 +4025,7 @@ function frame(now){
 
 /* ===== Grundausstattung: Texte, Vollbild, Wake Lock, Dreh-Hinweis, Zurück-Taste, Fokus/Pause, Stumm, Controller-Symbole, Grafik Auto, Credits ===== */
 const UI_T={ok:'OK',back:'Zurück',rot:'Bitte das Handy quer halten',mute:'Ton an/aus',credTitle:'Credits',
- cred:['Musik &amp; Sounds: im Spiel erzeugt (Web Audio)','Logo-Schrift: Luckiest Guy – Astigmatic (Apache 2.0)','3D-Grafik: three.js (MIT)'],
+ cred:['Musik: „Cartoon Battle“ – alex_besss (Pixabay, pixabay.com/music/adventure-cartoon-battle-445629)','Sounds: im Spiel erzeugt (Web Audio)','Logo-Schrift: Luckiest Guy – Astigmatic (Apache 2.0)','3D-Grafik: three.js (MIT)'],
  finale:'Party-Finale',boomBig:['KABOOM!','WUMMS!','BÄMM!'],boomMid:['RUMMS!','BUMM!','PENG!'],endNone:'Alle Partygäste sind raus.',endLeft:(a,n)=>a+' von '+n+' Figuren sind noch dabei.',
  teamsClose:b=>'R3 / '+b+' zum Schließen',teamsCloseKey:'H zum Schließen',
  s:{random:'Zufall',
