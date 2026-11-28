@@ -369,7 +369,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Archipel</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff" hidden><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-11-28b-r187</div>
+    <div id="ver">v2026-11-28c-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -1089,18 +1089,22 @@ function ambTick(){
   AMB.gain.setTargetAtTime(off?0:0.03+w*0.07+rainA*.05,AC.currentTime,0.3);
   AF.Q.value=0.7+w;
 }
-/* Musikstück (Datei, Schleife) über TRKG -> MBUS: Musik-Regler, Stumm und Pause-Dumpfung (MLP) wirken mit */
-const MUS_FILE='alex_besss-cartoon-battle-445629.mp3?v=1';let TRKG=null,TRKB=null;
+/* Musikstück als <audio>-Element (läuft auch bei file://, fetch dort blockiert). Lautstärke = Musik-Regler × Zustand; läuft nur, wenn der Ton an ist (AC running, nicht stumm) */
+const MUS_FILE='alex_besss-cartoon-battle-445629.mp3?v=1';let TRKA=null,TRKB=false,trkV=0,trkT=0,trkDk=1;
 function loadTrack(){
-  if(TRKG||!AC)return;TRKG=AC.createGain();TRKG.gain.value=0;TRKG.connect(MBUS);
-  fetch(MUS_FILE).then(r=>r.arrayBuffer()).then(b=>new Promise((ok,no)=>AC.decodeAudioData(b,ok,no))).then(buf=>{
-    TRKB=AC.createBufferSource();TRKB.buffer=buf;TRKB.loop=true;TRKB.connect(TRKG);TRKB.start();
-  }).catch(()=>{TRKB=null;}); /* Fehlt die Datei: keine Musik, Spiel läuft weiter */
+  if(TRKA)return;try{TRKA=new Audio(MUS_FILE);TRKA.loop=true;TRKA.preload='auto';TRKA.volume=0;
+    TRKA.addEventListener('playing',()=>{TRKB=true;});TRKA.addEventListener('error',()=>{TRKB=false;TRKA=null;}); /* Fehlt die Datei: erzeugte Musik als Ersatz */
+    setInterval(()=>{try{trackRun();}catch(e){}},80);}catch(e){TRKA=null;}
 }
-function trackTick(off,dk,tn){
-  if(!TRKG)return;const T=AC.currentTime;let pz=false;try{pz=paused;}catch(e){}
-  const v=off?0:pz?.25:st.mode==='over'?.3:(1-tn*.25); /* Pause leise + dumpf, Spannung etwas zurück, damit Herzschlag hörbar */
-  TRKG.gain.setTargetAtTime(v*.8*dk,T,dk<1?.03:.35);
+function trackTick(off,dk,tn){ /* aus musicTick: Zielwert setzen */
+  let pz=false;try{pz=paused;}catch(e){}
+  trkT=off?0:pz?.25:st.mode==='over'?.3:(1-tn*.25);trkDk=dk; /* Pause leise, Spannung etwas zurück, damit Herzschlag hörbar */
+}
+function trackRun(){ /* eigener Takt, weil musicTick bei angehaltenem Ton nicht läuft */
+  if(!TRKA)return;const on=AC&&AC.state==='running'&&!muted;
+  if(!on){if(!TRKA.paused)TRKA.pause();trkV=0;return;}
+  const g=trkT*trkDk*.8*VOL.m;trkV+=(g-trkV)*(trkDk<1?.5:.2);TRKA.volume=Math.max(0,Math.min(1,trkV));
+  if(TRKA.paused)TRKA.play().catch(()=>{});
 }
 let mTimer=null;
 function startMusic(){if(!mTimer){mNext=0;mTimer=setInterval(()=>{try{musicTick();}catch(e){}},80);}}
