@@ -270,6 +270,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 #wheel .wsl svg{width:27px;height:27px}
 #wheel .wsl b{position:absolute;top:-6px;right:-8px;font:800 10px var(--body);background:rgba(0,0,0,.7);color:#fff;border-radius:8px;padding:0 4px}#wheel .wsl b:empty{display:none}
 #wheel .wsl.cur{transform:scale(1.2);background:linear-gradient(180deg,#ffe887,#ffb800);box-shadow:0 0 18px rgba(255,210,63,.85)}
+#wpg{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:6px}#wpg[hidden]{display:none}#wpg button{width:40px;height:30px;border-radius:10px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:#fff;font:800 14px var(--body)}#wpg span{font:800 13px var(--body);color:#fff}
 #wcen{position:absolute;left:-85px;top:-30px;width:170px;text-align:center;display:flex;flex-direction:column;gap:3px}
 #wcen b{font:400 17px var(--display);color:#fff;text-shadow:0 2px 0 #0b2f42}#wcen small{font:600 11px var(--body);color:var(--muted)}
 #inv.pw #weapons{display:none!important}
@@ -370,7 +371,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Archipel</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff" hidden><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-01h-r187</div>
+    <div id="ver">v2026-12-01i-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -2919,7 +2920,9 @@ function pollPad(dt){
   if(live&&st.phase==='aim'&&wbox.classList.contains('open')){
     const items=[...$('wlist').children],n=items.length;let c=st.inv===undefined?st.wp:st.inv;
     if(pr(14))c=Math.max(0,c-1);if(pr(15))c=Math.min(n-1,c+1);if(pr(12))c=Math.max(0,c-WCOLS);if(pr(13))c=Math.min(n-1,c+WCOLS);
-    {const m1=Math.hypot(lx,ly),m2=Math.hypot(rx,ry),sx=m2>m1?rx:lx,sy=m2>m1?ry:ly;if(Math.max(m1,m2)>.55)c=Math.round(((Math.atan2(sx,-sy)+6.2832)%6.2832)/6.2832*n)%n;}
+    if(WPG>1&&(pr(4)||pr(5))){const p=(Math.floor(c/WPP)+(pr(5)?1:WPG-1))%WPG;c=Math.min(p*WPP+c%WPP,p*WPP+wpN(p)-1);}
+    {const m1=Math.hypot(lx,ly),m2=Math.hypot(rx,ry),sx=m2>m1?rx:lx,sy=m2>m1?ry:ly;const pg=Math.floor(c/WPP),cn=wpN(pg);if(Math.max(m1,m2)>.55)c=pg*WPP+Math.round(((Math.atan2(sx,-sy)+6.2832)%6.2832)/6.2832*cn)%cn;}
+    if(Math.floor(c/WPP)!==wPg)setWPage(Math.floor(c/WPP));
     st.inv=c;
     if(pr(0)||pr(1)||pr(3)){if(pr(0))selectWeapon(c);wbox.classList.remove('open');st.inv=undefined;items.forEach(b=>b.classList.remove('cur'));}
     else{items.forEach((b,i)=>b.classList.toggle('cur',i===c));winfo(c);updateWheel(c);}
@@ -3350,7 +3353,9 @@ SVGI.push(sv(`<ellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='#ff9a3
 SVGI.push(sv(`<path d='M6 4 Q4 16 14 18' fill='none' stroke='#e6d2a0' stroke-width='3' stroke-linecap='round'/><path d='M14 18 Q24 20 22 28 M22 28 l5 -3 M22 28 l-4 -3' fill='none' stroke='#aab4bd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>`));CAT.push('#c9a066');DESC.push('Ans Gelände schießen, schwingen: W ranziehen, S ablassen, A/D pendeln, Enter loslassen');
 const wbox=$('weapons');
 /* Tabelle: Spaltenzahl aus der Waffenanzahl (immer max. 3 Zeilen, damit sie am Handy ins Bild passt) */
-const WCOLS=Math.max(5,Math.ceil(WEAPONS.length/3));$('wlist').style.setProperty('--wc',WCOLS);
+/* Blättern: höchstens WPP Waffen pro Seite (Rad + Tabelle), wPg = aktuelle Seite */
+const WPP=24,WPG=Math.ceil(WEAPONS.length/WPP),wpN=p=>Math.min(WPP,WEAPONS.length-p*WPP);let wPg=0,wOpen=false;
+const WCOLS=Math.max(5,Math.ceil(wpN(0)/3));$('wlist').style.setProperty('--wc',WCOLS);
 WEAPONS.forEach((W,i)=>{
   const b=document.createElement('button');b.className='wbtn';b.type='button';
   b.innerHTML='<kbd>'+W.key+'</kbd><span class="ic">'+SVGI[i]+'</span><span class="nm"></span>';b.style.setProperty('--c',CAT[i]);
@@ -3358,11 +3363,19 @@ WEAPONS.forEach((W,i)=>{
 });
 const wheel=document.createElement('div');wheel.id='wheel';wheel.hidden=true;$('game').appendChild(wheel);
 /* Waffenrad: Radius aus der Waffenanzahl (Felder 50 px + 12 px Abstand); wird der Kreis zu groß für 412 px Höhe, schrumpft das ganze Rad (--wk) */
-(function(){const n=WEAPONS.length,R=Math.max(150,62/(2*Math.sin(Math.PI/n))),RO=R+33;wheel.style.setProperty('--wr',(R+30)+'px');wheel.style.setProperty('--wk',Math.min(1,196/RO).toFixed(3));wheel.innerHTML='<div id="wcen"></div>';
-  WEAPONS.forEach((W,i)=>{const a=i/n*6.2832,d=document.createElement('div');d.className='wsl';d.style.left=(Math.sin(a)*R)+'px';d.style.top=(-Math.cos(a)*R)+'px';d.style.setProperty('--c',CAT[i]);d.innerHTML=SVGI[i]+'<b></b>';wheel.appendChild(d);});})();
+(function(){const n=wpN(0),R=Math.max(150,62/(2*Math.sin(Math.PI/n))),RO=R+33;wheel.style.setProperty('--wr',(R+30)+'px');wheel.style.setProperty('--wk',Math.min(1,196/RO).toFixed(3));wheel.dataset.r=R;wheel.innerHTML='<div id="wcen"></div>';
+  WEAPONS.forEach((W,i)=>{const d=document.createElement('div');d.className='wsl';d.style.setProperty('--c',CAT[i]);d.innerHTML=SVGI[i]+'<b></b>';wheel.appendChild(d);});})();
+function setWPage(p){wPg=p;const R=+wheel.dataset.r,cnt=wpN(p);
+  [...$('wlist').children].forEach((b,i)=>{b.style.display=Math.floor(i/WPP)===p?'':'none';});
+  [...wheel.querySelectorAll('.wsl')].forEach((d,i)=>{const k=i-p*WPP,on=k>=0&&k<cnt;d.style.display=on?'':'none';if(on){const a=k/cnt*6.2832;d.style.left=(Math.sin(a)*R)+'px';d.style.top=(-Math.cos(a)*R)+'px';}});
+  const g=$('wpg');g.hidden=WPG<2;g.children[1].textContent=(p+1)+' / '+WPG;}
+{const g=document.createElement('div');g.id='wpg';g.innerHTML='<button type="button">&#9664;</button><span></span><button type="button">&#9654;</button>';wbox.insertBefore(g,$('winfo'));
+  g.children[0].addEventListener('click',()=>setWPage((wPg+WPG-1)%WPG));g.children[2].addEventListener('click',()=>setWPage((wPg+1)%WPG));setWPage(0);
+  /* beim Öffnen auf die Seite der aktuellen Waffe springen */
+  new MutationObserver(()=>{const o=wbox.classList.contains('open');if(o&&!wOpen){const p=Math.floor((st.inv===undefined?st.wp:st.inv)/WPP);if(p!==wPg)setWPage(p);}wOpen=o;}).observe(wbox,{attributes:true,attributeFilter:['class']});}
 function updateWheel(c){wheel.hidden=false;$('inv').classList.add('pw');const am=st.ammo&&st.ammo[st.team];
   [...wheel.querySelectorAll('.wsl')].forEach((d,i)=>{const W=WEAPONS[i],has=am&&W.id in am;d.classList.toggle('cur',i===c);d.style.opacity=(lockedW(W)||has&&am[W.id]<=0)?.35:'';d.lastChild.textContent=has?'\u00d7'+am[W.id]:'';});
-  const W=WEAPONS[c],has=am&&W.id in am;$('wcen').innerHTML='<b>'+W.name+(has?' \u00d7'+am[W.id]:'')+'</b><small>'+DESC[c]+'</small>';}
+  const W=WEAPONS[c],has=am&&W.id in am;$('wcen').innerHTML='<b>'+W.name+(has?' \u00d7'+am[W.id]:'')+'</b><small>'+DESC[c]+'</small>'+(WPG>1?'<small>'+psgH('l1')+' '+(wPg+1)+' / '+WPG+' '+psgH('r1')+'</small>':'');}
 function winfo(i){const W=WEAPONS[i];$('winfo').innerHTML='<b>'+W.name+'</b><small>'+DESC[i]+'</small>';}
 /* Waffenwechsel (R1/L1, Tab, Pfeiltasten): überspringt gesperrte Waffen und solche ohne Munition */
 function nextUsable(dir){const am=st.ammo&&st.ammo[st.team],n=WEAPONS.length;for(let k=1;k<=n;k++){const i=(st.wp+dir*k+n*n)%n,W=WEAPONS[i];if(lockedW(W))continue;if(am&&W.id in am&&am[W.id]<=0)continue;return i;}return st.wp;}
