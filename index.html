@@ -3958,7 +3958,7 @@ function frame(now){
     if(st.hitT>0)st.hitT-=dt;
     if(st.mode==='play'&&st.phase==='fire'){
       if(st.drill){const D=st.drill,dw=D.w;D.t+=dt;D.tk-=dt;D.dm-=dt;D.sn=(D.sn||0)-dt;
-        /* eigene Bohrtiefe D.y sinkt gleichmäßig (1,75/s, max. 3,2 s ≈ 5,6 tief), unabhängig von der gemessenen Bodenhöhe (Gitter 0,75 würde kleine Schritte sonst verschlucken);
+        /* eigene Bohrtiefe D.y sinkt gleichmäßig (1,1/s, max. 3,2 s ≈ 3,6 tief), unabhängig von der gemessenen Bodenhöhe (Gitter 0,75 würde kleine Schritte sonst verschlucken);
            stoppt knapp über dem Wasserspiegel, sonst ertrinkt die Figur im eigenen Loch */
         if(D.y===undefined)D.y=hAt(dw.pos.x,dw.pos.z);
         if(!dw.alive||D.t>3.2||D.y-.6<Math.max(-3.9,WATER+.5))st.drill=null;
