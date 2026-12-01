@@ -374,7 +374,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-01zb-r187</div>
+    <div id="ver">v2026-12-01zc-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -1645,7 +1645,7 @@ const st={mode:'menu',phase:'aim',t:30,tc:0,team:0,wi:[-1,-1],worm:null,power:0,
 let worms=[],projs=[],camYaw=0.6,camPitch=0.4,camDist=13,shake=0,hudDirty=true;
 const keys={};
 let bnT=0;
-function teamBanner(t){const b=$('banner');b.textContent=t.label+' ist dran';b.style.setProperty('--bc',t.color+'dd');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');clearTimeout(bnT);bnT=setTimeout(()=>b.classList.remove('show'),1800);}
+function teamBanner(t){const b=$('banner');b.textContent=UI_T.turnOf(t.label);b.style.setProperty('--bc',t.color+'dd');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');clearTimeout(bnT);bnT=setTimeout(()=>b.classList.remove('show'),1800);}
 /* ---------- Kommentator: Sprüche + Stimme (Browser-Sprachausgabe) ---------- */
 const CM={
  kill:['Und tschüss, die Party ist für dich vorbei!','Raus aus der Party!','Abschuss! Sauber gemacht!','Der war schon angezählt!','Ab nach Hause!'],
@@ -3255,7 +3255,7 @@ function showEnd(){clearTimeout(endShowT);endShowT=0;if(st.mode==='over')$('end'
 function endGame(win){
   st.mode='over';st.overT=0;st.cfA=0;st.winTeam=win<0?null:TEAMS[win];cmt(win>=0?'win':'draw');S_(win>=0?'win':'draw');if(win>=0){fireworks();S_('cheer');setTimeout(()=>{if(st.mode==='over')S_('troete');},1100);aliveOf(win).forEach((w,i)=>setTimeout(()=>{if(st.mode==='over'){w.sayT=-9;say(w,'win','#ffd24a');}},900+i*500));}
   $('tbar').hidden=true;$('turn').hidden=true;$('wind').hidden=true;$('cmp').hidden=true;$('tmBtn').hidden=true;$('pdial').hidden=true;$('teams').classList.remove('open');$('bottom').hidden=true;$('inv').hidden=true;$('touch').hidden=true;
-  $('endTitle').textContent=win<0?'Unentschieden':TEAMS[win].label+' gewinnt!';
+  $('endTitle').textContent=win<0?'Unentschieden':UI_T.winOf(TEAMS[win].label);
   $('endTitle').style.color=win<0?'':TEAMS[win].color;
   $('endSub').textContent=win<0?UI_T.endNone:UI_T.endLeft(aliveOf(win).length,st.n);
   /* Ende-Karte erst nach dem Sieger-Moment (Tippen/Taste zeigt sie sofort); ohne Gewinner gleich */
@@ -3527,8 +3527,8 @@ $('tFire').addEventListener('pointercancel',release);
   const SP=[['worm','🐛','Raupe'],['penguin','🐧','Pinguin'],['chicken','🐔','Huhn'],['golem','🗿','Golem'],['cactus','🌵','Kaktus'],['mummy','🏺','Mumie'],['robot','⚙️','Roboter'],['mushroom','🍄','Pilz']],
         HT=[['none','🚫','Keine Mütze'],['top','🎩','Zylinder'],['cowboy','🤠','Cowboy'],['crown','👑','Krone'],['wizard','🧙','Zauberhut'],['pirate','🏴‍☠️','Piratenhut'],['viking','🛡️','Wikingerhelm'],['chef','👨‍🍳','Kochmütze'],['prop','🧢','Propellerkappe'],['party','🥳','Partyhut']],
         IN=[['auto','🎯','Auto'],['kb','⌨️','Tastatur'],['0','🎮','Pad 1'],['1','🎮','Pad 2'],['2','🎮','Pad 3'],['3','🎮','Pad 4'],['cpu','🤖','Computer']];
-  $('tcards').innerHTML=TEAMS.map((t,i)=>`<section class="tcard" id="tc${i}" style="--tc:${t.color}"${i>1?' hidden':''}><canvas class="pv" id="pv${i}" width="240" height="240" aria-hidden="true"></canvas><input class="tn" id="tn${i}" maxlength="12" placeholder="${t.def}" aria-label="Name Team ${i+1}"><button type="button" class="tcol" id="tk${i}" title="Teamfarbe" aria-label="Teamfarbe Team ${i+1}"></button>${sel('sp'+i,'Figur',SP,'worm')}${sel('ht'+i,'Mütze',HT,'none')}${sel('in'+i,'Steuerung',IN,'auto')}<button type="button" class="dice" id="dc${i}" title="Figur und Mütze würfeln" aria-label="Figur und Mütze würfeln">🎲</button></section>`).join('');
-  TEAMS.forEach((t,i)=>$('dc'+i).addEventListener('click',()=>{for(const k of['sp','ht']){const s=$(k+i),o=s.options;s.value=o[(rnd()*o.length)|0].value;s.dispatchEvent(new Event('change'));}}));
+  $('tcards').innerHTML=TEAMS.map((t,i)=>`<section class="tcard" id="tc${i}" style="--tc:${t.color}"${i>1?' hidden':''}><canvas class="pv" id="pv${i}" width="240" height="240" aria-hidden="true"></canvas><input class="tn" id="tn${i}" maxlength="12" placeholder="${t.def}" aria-label="Name Team ${i+1}"><button type="button" class="tcol" id="tk${i}" title="Teamfarbe" aria-label="Teamfarbe Team ${i+1}"></button>${sel('sp'+i,'Figur',SP,'worm')}${sel('ht'+i,'Mütze',HT,'none')}${sel('in'+i,'Steuerung',IN,'auto')}<button type="button" class="dice" id="dc${i}" title="Name, Figur und Mütze würfeln" aria-label="Name, Figur und Mütze würfeln">🎲</button></section>`).join('');
+  TEAMS.forEach((t,i)=>$('dc'+i).addEventListener('click',()=>{teamName(i);for(const k of['sp','ht']){const s=$(k+i),o=s.options;s.value=o[(rnd()*o.length)|0].value;s.dispatchEvent(new Event('change'));}}));
   const colUI=i=>{const t=TEAMS[i];$('tc'+i).style.setProperty('--tc',t.color);$('tn'+i).placeholder=t.def;$('sp'+i).dispatchEvent(new Event('change'));};
   TEAMS.forEach((t,i)=>$('tk'+i).addEventListener('click',()=>{setTeamCol(t,t.ci+1);colUI(i);saveSetup();}));
   const sync=()=>{const n=+document.querySelector('.chips[data-k=nt] .on').dataset.v;let cpu=false;TEAMS.forEach((t,i)=>{$('tc'+i).hidden=i>=n;if(i<n&&$('in'+i).value==='cpu')cpu=true;});};
@@ -4065,7 +4065,7 @@ function frame(now){
 })();
 
 /* ===== Grundausstattung: Texte, Vollbild, Wake Lock, Dreh-Hinweis, Zurück-Taste, Fokus/Pause, Stumm, Controller-Symbole, Grafik Auto, Credits ===== */
-const UI_T={ok:'OK',back:'Zurück',rot:'Bitte das Handy quer halten',mute:'Ton an/aus',credTitle:'Credits',
+const UI_T={turnOf:n=>'Am Zug: '+n,winOf:n=>'Sieg für '+n+'!',teamNames:['Knallfrösche','Bonbon-Bande','Team Tröte','Die Kracher','Popcorn-Gang','Partylöwen','Glitzerbande','Tortenwerfer','Discokugeln','Wunderkerzen','Zuckerwatte','Piñata-Pros','Krawallkekse','Böllerbande','Quietschies','Gummibärchen'],ok:'OK',back:'Zurück',rot:'Bitte das Handy quer halten',mute:'Ton an/aus',credTitle:'Credits',
  cred:['Musik: „Cartoon Battle“ – alex_besss (Pixabay, pixabay.com/music/adventure-cartoon-battle-445629)','Sounds: im Spiel erzeugt (Web Audio)','Logo-Schrift: Luckiest Guy – Astigmatic (Apache 2.0)','3D-Grafik: three.js (MIT)'],
  finale:'Party-Finale',boomBig:['KABOOM!','WUMMS!','BÄMM!'],boomMid:['RUMMS!','BUMM!','PENG!'],endNone:'Alle Partygäste sind raus.',endLeft:(a,n)=>a+' von '+n+' Figuren sind noch dabei.',
  teamsClose:b=>'R3 / '+b+' zum Schließen',teamsCloseKey:'H zum Schließen',
@@ -4165,6 +4165,9 @@ $('credList').innerHTML=UI_T.cred.map(t=>'<li>'+t+'</li>').join('');
 $('ver').addEventListener('click',()=>{$('credits').hidden=false;});$('credOk').addEventListener('click',()=>{$('credits').hidden=true;});
 function openHelp(){const hp=padList().length>0,tc=matchMedia('(pointer:coarse)').matches,T=hp?UI_T.helpPad():tc?UI_T.helpTouch:UI_T.helpKey,G=UI_T.helpGoal;$('helpT').textContent=UI_T.helpBtn;$('helpGrid').innerHTML='<div><b>'+G[0]+'</b>'+G[1]+'</div>'+[['helpMove','move'],['helpAim','aim'],['helpFire','fire'],['helpWeap','weap'],['helpCam','cam']].map(a=>'<div><b>'+UI_T[a[0]]+'</b>'+T[a[1]]+'</div>').join('');$('help').hidden=false;}
 document.querySelectorAll('[data-t]').forEach(e=>{const v=UI_T.s[e.dataset.t];if(v!=null)e.textContent=v;});
+/* Teamnamen: zufällige Party-Namen ohne Doppelte (Würfel auf der Team-Karte würfelt neu) */
+function teamName(i){const t=TEAMS[i],used=TEAMS.filter((o,j)=>j!==i).map(o=>o.def),free=UI_T.teamNames.filter(n=>!used.includes(n)&&n!==t.def),n=free.length?free[(Math.random()*free.length)|0]:'Team '+(i+1);t.def=t.label=n;$('tn'+i).placeholder=n;}
+TEAMS.forEach((t,i)=>teamName(i));
 $('bHelp').addEventListener('click',openHelp);$('helpOk').addEventListener('click',()=>{$('help').hidden=true;});
 /* Grafik Auto: startet hoch (Handy: mittel) und geht runter, wenn es ruckelt */
 let afN=0,afT=0,afLast=0,afWait=3;
