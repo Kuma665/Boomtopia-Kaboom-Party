@@ -378,7 +378,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-01zg-r187</div>
+    <div id="ver">v2026-12-01zh-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -2821,8 +2821,14 @@ function padKey(k,on){if(on){keys[k]=true;padHeld[k]=true;}else if(padHeld[k]){k
 /* Controller-Navigation in allen Menüs (Hauptmenü, Pause, Ende): D-Pad/Stick bewegt den Fokus, A wählt, B zurück, Start = los/weiter, L1/R1 = Wert ändern */
 const PM_={cur:null,root:null,dk:'',t:0};
 function pmItems(root){return [...root.querySelectorAll('button,select,input[type=range],input.tn,summary')].filter(e=>!e.disabled&&e.getClientRects().length>0);}
-function pmFocus(){document.querySelectorAll('.gpf').forEach(e=>e.classList.remove('gpf'));{const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('tn')&&ae!==PM_.cur)ae.blur();}if(PM_.cur){PM_.cur.classList.add('gpf');{const b=PM_.cur.getBoundingClientRect();PM_.rc=[b.left+b.width/2,b.top+b.height/2];}try{PM_.cur.scrollIntoView({block:'center'});}catch(e){}}}
+function pmFocus(){document.querySelectorAll('.gpf').forEach(e=>e.classList.remove('gpf'));{const ae=document.activeElement;if(ae&&ae.classList&&ae.classList.contains('tn')&&ae!==PM_.cur)ae.blur();}if(PM_.cur){PM_.cur.classList.add('gpf');{const b=PM_.cur.getBoundingClientRect();PM_.rc=[b.left+b.width/2,b.top+b.height/2];}try{const ch=PM_.cur.parentElement&&PM_.cur.parentElement.classList.contains('chips');PM_.cur.scrollIntoView({block:'center',inline:ch?'center':'nearest'});const og=PM_.cur.closest('.optgrid');if(og)og.scrollLeft=0;}catch(e){}}}
+/* Element von einem Scrollbereich verdeckt? Liefert den verdeckenden Bereich (sonst null) */
+function pmClip(e){const b=e.getBoundingClientRect();for(let p=e.parentElement;p&&p!==document.body;p=p.parentElement){const s=getComputedStyle(p);if(s.overflowX!=='visible'||s.overflowY!=='visible'){const q=p.getBoundingClientRect();if(b.right<=q.left+2||b.left>=q.right-2||b.bottom<=q.top+2||b.top>=q.bottom-2)return p;}}return null;}
+/* Bereich eines Elements (linke Optionen, Team-Liste, Knopfleiste); hoch/runter bleibt darin bzw. wechselt nur in Bereiche darüber/darunter */
+function pmSec(e){return e.closest('.optgrid,.tcards,.btns')||e.closest('.card')||document.body;}
 function pmNext(items,cur,dx,dy){
+  /* Unsichtbares nur im eigenen Scrollbereich (z. B. weiter rechts in derselben Zeile, weiter unten in der Team-Liste) */
+  items=items.filter(e=>{const c=pmClip(e);return !c||c.contains(cur);});
   const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
   const pick=(strict,wrap)=>{let best=null,bs=-1e9;
     for(const e of items){if(e===cur)continue;const b=e.getBoundingClientRect();if(!b.width&&!b.height)continue;
@@ -2836,6 +2842,12 @@ function pmNext(items,cur,dx,dy){
     return best;};
   /* Hoch/runter: immer die nächste Zeile in dieser Richtung, darin das Element, das waagerecht am nächsten liegt (kein Überspringen von Zeilen) */
   if(dy){
+    const cs=pmSec(cur),same=items.filter(e=>pmSec(e)===cs),sr=cs.getBoundingClientRect();
+    const dir=e=>{const b=e.getBoundingClientRect();return (b.top+b.height/2-cy)*dy>Math.max(8,Math.min(r.height,b.height))*.5;};
+    /* erst im eigenen Bereich; sonst nur Bereiche, die waagerecht überlappen (nie in die Nachbarspalte) */
+    let pool=same.filter(dir);
+    if(!pool.length)pool=items.filter(e=>{if(pmSec(e)===cs)return false;const q=pmSec(e).getBoundingClientRect();return q.left<sr.right-4&&q.right>sr.left+4;});
+    items=pool.length?pool:same;
     const c=[];for(const e of items){if(e===cur)continue;const b=e.getBoundingClientRect();if(!b.width&&!b.height)continue;
       const vy=b.top+b.height/2-cy,th=Math.max(8,Math.min(r.height,b.height)),along=vy*dy;
       if(along<=th*.5)continue;c.push({e,along,across:Math.abs(b.left+b.width/2-cx),th});}
@@ -4185,7 +4197,7 @@ let pmPrev8=false;
 /* Auswahlzeilen im Menü: seitlich scrollbar, Ausblend-Rand zeigt weitere Optionen */
 const CHIPROWS=[...document.querySelectorAll('#menu .optgrid .chips')];
 CHIPROWS.forEach(c=>c.addEventListener('wheel',e=>{if(c.scrollWidth>c.clientWidth+1&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){c.scrollLeft+=e.deltaY;e.preventDefault();}},{passive:false}));
-function chipEdge(){for(const c of CHIPROWS){const m=c.scrollWidth-c.clientWidth;c.classList.toggle('ml',m>1&&c.scrollLeft>1);c.classList.toggle('mr',m>1&&c.scrollLeft<m-1);}}
+function chipEdge(){for(const c of CHIPROWS){const m=c.scrollWidth-c.clientWidth;c.classList.toggle('ml',m>8&&c.scrollLeft>8);c.classList.toggle('mr',m>8&&c.scrollLeft<m-8);}}
 function baseTick(){
  if(!$('menu').hidden)chipEdge();
  if(muted!==lastMuted){lastMuted=muted;$('muteBtn').textContent=muted?'🔇':'🔊';try{localStorage.setItem('bbmute',muted?'1':'0');}catch(e){}}
