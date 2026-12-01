@@ -371,7 +371,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Archipel</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff" hidden><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-01j-r187</div>
+    <div id="ver">v2026-12-01k-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -2026,7 +2026,7 @@ function heldModel(i){
     for(const [z,r] of[[-.62,.15],[-.82,.11],[-1.02,.065]])bit.add(pm(new THREE.TorusGeometry(r,.025,6,12),0x6a737a,0,0,z));
     g.add(bit);
     g.add(pm(BOXG,0x2b2b2b,0,-.22,.0,.08,.24,.1));
-  }else if(id==='min'){const m=mineModel();put(m,.75,0,-.1,-.5);}
+  }else if(id==='min'){const m=mineModel();put(m,.55,0,-.1,-.5);}
   else if(id==='gre')put(projModel('gre'),1.1,0,0,-.5);
   else if(id==='hol')put(projModel('hol'),1,0,0,-.5);
   else if(id==='ban')put(projModel('ban'),1.1,0,0,-.5);
@@ -2977,7 +2977,7 @@ function mineModel(){
 function placeMine(w,dir){
   const x=w.pos.x+dir.x*1.4,z=w.pos.z+dir.z*1.4;
   const m=mineModel(),led=m.userData.led;
-  m.position.set(x,hAt(x,z)+.14,z);gameGroup.add(m);
+  m.scale.setScalar(.65);m.position.set(x,hAt(x,z)+.09,z);gameGroup.add(m);
   mines.push({pos:m.position,m,age:0,led});S_('tick');toast(UI_T.toast.mine);
 }
 /* Kiste = Geschenkpaket (Heilung grün, Waffe pink) mit Schleife, schwebt an einem Ballonbündel herab */
@@ -3013,7 +3013,7 @@ function maybeCrate(){
 }
 function updateExtras(dt){
   for(let i=mines.length-1;i>=0;i--){
-    const o=mines[i];o.age+=dt;o.pos.y=hAt(o.pos.x,o.pos.z)+.14;
+    const o=mines[i];o.age+=dt;o.pos.y=hAt(o.pos.x,o.pos.z)+.09;
     {let dm=99;for(const w of worms)if(w.alive)dm=Math.min(dm,Math.hypot(w.pos.x-o.pos.x,w.pos.z-o.pos.z));
      const near=dm<7&&o.age>2;o.led.visible=near?Math.sin(o.age*(10+(7-dm)*5))>-.2:Math.sin(o.age*3)>.6;
      o.bp=(o.bp||0)-dt;if(near&&o.bp<=0){o.bp=.12+dm*.09;S3('beep',o.pos,25);}}
