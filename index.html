@@ -207,6 +207,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 .tcard input.tn,.tcard select{font:700 13px var(--body);padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.35);color:var(--text);min-width:0;width:100%;box-sizing:border-box}
 .tcard input.tn{border-left:3px solid var(--tc)}
 .tcard select option{background:#13222f;color:#fff}
+.tcol{width:30px;height:30px;padding:0;border-radius:50%;border:3px solid #fff;background:var(--tc);cursor:pointer;box-shadow:0 2px 0 rgba(0,0,0,.35);justify-self:center}.tcol:hover{transform:scale(1.08)}.tcol:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .keysbox summary{cursor:pointer;color:var(--muted);font-size:13px;margin-top:12px}
 .keys{margin-top:10px}
 .btns{position:sticky;bottom:-16px;padding:12px 0 16px;margin:6px 0 -16px;background:linear-gradient(rgba(12,22,32,0),rgba(12,22,32,.94) 35%)}
@@ -302,7 +303,8 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
  #menu .chips button{padding:5px 9px;font-size:12px}
  #menu .tcards{grid-column:2;grid-row:1/3;align-self:start;margin:0;gap:5px;max-height:calc(100vh/var(--mz,1) - 100px);overflow:auto}
  #menu .tcard{grid-template-columns:40px repeat(3,minmax(0,1fr)) auto;padding:4px 6px}
- #menu .tcard input.tn{grid-column:2/-1}
+ #menu .tcard input.tn{grid-column:2/5}
+ #menu .tcard .tcol{grid-column:5;width:26px;height:26px}
  #menu .tcard select{padding:6px 3px;font-size:12px}
  #menu .tcard .pv{grid-row:span 2;width:40px;height:40px}
  #menu .keysbox{grid-column:1/-1;grid-row:4}
@@ -372,7 +374,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-01z-r187</div>
+    <div id="ver">v2026-12-01za-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -1267,6 +1269,8 @@ mushroom:['Pilzi','Champi','Fliege','Steinpilz','Pfiffi','Muffel','Sporen-Sepp',
 chicken:['Hilde','Frieda','Gisela','Gluckse','Federlein','Küken','Pippa','Kikeriki','Gockel','Nugget','Eierchen','Hennie','Brutus','Pickel','Gackerle','Federico','Rührei','Spiegelei','Hahni','Bruni']};
 function namesFor(t){const p=NAME_POOLS[t.species]||NAME_POOL,s=TEAMS.indexOf(t)*6;return Array.from({length:6},(_,k)=>p[(s+k)%p.length]);}
 const TEAMS=TEAM_DEF.map(([label,color],i)=>{const c=new THREE.Color(color);return{key:'t'+i,label,def:label,color,hex:c.getHex(),skin:c.clone().lerp(new THREE.Color(0xffffff),.45).getHex(),band:c.clone().multiplyScalar(.55).getHex(),names:NAME_POOL.slice(i*6,i*6+6),input:'auto',cpu:false,species:'worm',hat:'none'};});
+function setTeamCol(t,ci){ci=((ci|0)%TEAM_DEF.length+TEAM_DEF.length)%TEAM_DEF.length;const [label,color]=TEAM_DEF[ci],c=new THREE.Color(color);t.ci=ci;t.def=label;t.color=color;t.hex=c.getHex();t.skin=c.clone().lerp(new THREE.Color(0xffffff),.45).getHex();t.band=c.clone().multiplyScalar(.55).getHex();}
+TEAMS.forEach((t,i)=>t.ci=i);
 const ACT=()=>TEAMS.slice(0,st.nt);
 
 function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
@@ -3523,12 +3527,17 @@ $('tFire').addEventListener('pointercancel',release);
   const SP=[['worm','🐛','Raupe'],['penguin','🐧','Pinguin'],['chicken','🐔','Huhn'],['golem','🗿','Golem'],['cactus','🌵','Kaktus'],['mummy','🏺','Mumie'],['robot','⚙️','Roboter'],['mushroom','🍄','Pilz']],
         HT=[['none','🚫','Keine Mütze'],['top','🎩','Zylinder'],['cowboy','🤠','Cowboy'],['crown','👑','Krone'],['wizard','🧙','Zauberhut'],['pirate','🏴‍☠️','Piratenhut'],['viking','🛡️','Wikingerhelm'],['chef','👨‍🍳','Kochmütze'],['prop','🧢','Propellerkappe'],['party','🥳','Partyhut']],
         IN=[['auto','🎯','Auto'],['kb','⌨️','Tastatur'],['0','🎮','Pad 1'],['1','🎮','Pad 2'],['2','🎮','Pad 3'],['3','🎮','Pad 4'],['cpu','🤖','Computer']];
-  $('tcards').innerHTML=TEAMS.map((t,i)=>`<section class="tcard" id="tc${i}" style="--tc:${t.color}"${i>1?' hidden':''}><canvas class="pv" id="pv${i}" width="240" height="240" aria-hidden="true"></canvas><input class="tn" id="tn${i}" maxlength="12" placeholder="${t.def}" aria-label="Name Team ${i+1}">${sel('sp'+i,'Figur',SP,'worm')}${sel('ht'+i,'Mütze',HT,'none')}${sel('in'+i,'Steuerung',IN,'auto')}<button type="button" class="dice" id="dc${i}" title="Figur und Mütze würfeln" aria-label="Figur und Mütze würfeln">🎲</button></section>`).join('');
+  $('tcards').innerHTML=TEAMS.map((t,i)=>`<section class="tcard" id="tc${i}" style="--tc:${t.color}"${i>1?' hidden':''}><canvas class="pv" id="pv${i}" width="240" height="240" aria-hidden="true"></canvas><input class="tn" id="tn${i}" maxlength="12" placeholder="${t.def}" aria-label="Name Team ${i+1}"><button type="button" class="tcol" id="tk${i}" title="Teamfarbe" aria-label="Teamfarbe Team ${i+1}"></button>${sel('sp'+i,'Figur',SP,'worm')}${sel('ht'+i,'Mütze',HT,'none')}${sel('in'+i,'Steuerung',IN,'auto')}<button type="button" class="dice" id="dc${i}" title="Figur und Mütze würfeln" aria-label="Figur und Mütze würfeln">🎲</button></section>`).join('');
   TEAMS.forEach((t,i)=>$('dc'+i).addEventListener('click',()=>{for(const k of['sp','ht']){const s=$(k+i),o=s.options;s.value=o[(rnd()*o.length)|0].value;s.dispatchEvent(new Event('change'));}}));
-  const sync=()=>{const n=+document.querySelector('.chips[data-k=nt] .on').dataset.v;let cpu=false;TEAMS.forEach((t,i)=>{$('tc'+i).hidden=i>=n;if(i<n&&$('in'+i).value==='cpu')cpu=true;});};
+  const colUI=i=>{const t=TEAMS[i];$('tc'+i).style.setProperty('--tc',t.color);$('tn'+i).placeholder=t.def;$('sp'+i).dispatchEvent(new Event('change'));};
+  const nAct=()=>+document.querySelector('.chips[data-k=nt] .on').dataset.v;
+  TEAMS.forEach((t,i)=>$('tk'+i).addEventListener('click',()=>{const n=nAct(),N=TEAM_DEF.length,used=c=>TEAMS.some((o,j)=>j!==i&&j<n&&o.ci===c);let c=t.ci;for(let k=0;k<N;k++){c=(c+1)%N;if(!used(c))break;}
+    if(used(c)){const j=TEAMS.findIndex((o,j)=>j!==i&&j<n&&o.ci===c);setTeamCol(TEAMS[j],t.ci);colUI(j);}setTeamCol(t,c);colUI(i);saveSetup();}));
+  window.fixTeamCols=()=>{const n=nAct();for(let i=1;i<n;i++){const t=TEAMS[i];if(TEAMS.slice(0,i).some(o=>o.ci===t.ci)){for(let c=0;c<TEAM_DEF.length;c++)if(!TEAMS.slice(0,n).some((o,j)=>j!==i&&o.ci===c)){setTeamCol(t,c);colUI(i);break;}}}};
+  const sync=()=>{const n=+document.querySelector('.chips[data-k=nt] .on').dataset.v;let cpu=false;fixTeamCols();TEAMS.forEach((t,i)=>{$('tc'+i).hidden=i>=n;if(i<n&&$('in'+i).value==='cpu')cpu=true;});};
   document.querySelector('.chips[data-k=nt]').addEventListener('click',sync);
   TEAMS.forEach((t,i)=>$('in'+i).addEventListener('change',sync));
-  loadSetup();sync();
+  loadSetup();TEAMS.forEach((t,i)=>colUI(i));sync();
 })();
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));}));
 $('wcur').addEventListener('click',()=>{if(st.phase==='aim'&&!st.cpuTurn)wbox.classList.toggle('open');});
@@ -3545,10 +3554,10 @@ function openSettings(from){setFrom=from;$(from).hidden=true;$('settings').hidde
 function closeSettings(){$('settings').hidden=true;if(setFrom)$(setFrom).hidden=false;setFrom=null;}
 function preOn(){const b=document.querySelector('.chips[data-k=pre] .on');return !!b&&b.dataset.v==='2';}
 function aimLv(){const b=document.querySelector('.chips[data-k=aim] .on');return b?+b.dataset.v:0;}
-function saveSetup(){try{const o={t:[],c:{}};for(let i=0;i<8;i++)o.t.push({n:$('tn'+i).value,sp:$('sp'+i).value,ht:$('ht'+i).value,in:$('in'+i).value});
+function saveSetup(){try{const o={t:[],c:{}};for(let i=0;i<8;i++)o.t.push({n:$('tn'+i).value,c:TEAMS[i].ci,sp:$('sp'+i).value,ht:$('ht'+i).value,in:$('in'+i).value});
   for(const k of['nt','n','map','theme','diff']){const b=document.querySelector('.chips[data-k='+k+'] .on');if(b)o.c[k]=b.dataset.v;}localStorage.setItem('bbsetup',JSON.stringify(o));}catch(e){}}
 function loadSetup(){try{const o=JSON.parse(localStorage.getItem('bbsetup')||'null');if(!o)return;
-  (o.t||[]).forEach((t,i)=>{if(i>7)return;const set=(id,v)=>{const e=$(id+i);if(e&&v!==undefined&&(e.tagName!=='SELECT'||[...e.options].some(x=>x.value===v)))e.value=v;};set('tn',t.n);set('sp',t.sp);set('ht',t.ht);set('in',t.in);});
+  (o.t||[]).forEach((t,i)=>{if(i>7)return;const set=(id,v)=>{const e=$(id+i);if(e&&v!==undefined&&(e.tagName!=='SELECT'||[...e.options].some(x=>x.value===v)))e.value=v;};set('tn',t.n);set('sp',t.sp);set('ht',t.ht);set('in',t.in);if(Number.isInteger(t.c)&&t.c>=0&&t.c<TEAM_DEF.length)setTeamCol(TEAMS[i],t.c);});
   for(const k in(o.c||{})){const ch=document.querySelector('.chips[data-k='+k+']');if(!ch)continue;const bs=[...ch.querySelectorAll('button')];if(bs.some(b=>b.dataset.v===o.c[k]))bs.forEach(b=>b.classList.toggle('on',b.dataset.v===o.c[k]));}}catch(e){}}
 const SENS={s:1,m:1};
 function setInvY(v){st.invY=!!v;try{localStorage.setItem('bbinvy',st.invY?'1':'0');}catch(e){}document.querySelectorAll('.chips[data-k=invy] button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===st.invY));}
