@@ -157,14 +157,14 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 #weapons{position:static;transform:none;display:none;width:auto;padding:10px;gap:8px;flex-direction:column;opacity:1}
 #weapons.open{display:flex;position:static;transform:none;width:auto;animation:inv .15s}
 @keyframes inv{from{opacity:0;transform:translateY(8px) scale(.96)}}
-#wlist{display:grid;grid-template-columns:repeat(5,58px);gap:6px}
+#wlist{display:grid;grid-template-columns:repeat(var(--wc,5),58px);gap:6px}
 #winfo{font:800 13px var(--body);text-align:center;color:var(--gold);min-height:18px}
 .wbtn{height:58px;width:58px;padding:0;font-size:11px}.wbtn .ic{font-size:24px}
 .wbtn kbd{top:auto;bottom:3px;left:4px;font-size:9px;padding:0 3px}
 .wbtn .nm{position:absolute;top:2px;right:4px;color:var(--gold);font-size:10px}.wbtn.sel .nm{color:#241a00}
 .wbtn.cur{outline:3px solid #fff;outline-offset:2px}
 #weapons{background:linear-gradient(160deg,rgba(40,62,86,.95),rgba(10,18,28,.97));border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:12px}
-#wlist{gap:7px;grid-template-columns:repeat(5,60px)}
+#wlist{gap:7px;grid-template-columns:repeat(var(--wc,5),60px)}
 .wbtn{height:60px;width:60px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);border-bottom:3px solid var(--c,#fff);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 3px 6px rgba(0,0,0,.35);transition:transform .12s,box-shadow .12s}
 .wbtn svg{display:block;filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
 .wbtn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 0 14px var(--c),0 6px 10px rgba(0,0,0,.4)}
@@ -263,9 +263,9 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 #tbar .tbr.flash{animation:bflash .7s}
 @media (max-width:700px){#tbar{left:8px;bottom:auto;top:120px}#tbar .tbr{width:64px}#tbar .tr{height:18px}#tbar .tnm{font-size:11px;max-width:70px}}
 @media (pointer:coarse){#tbar{bottom:auto;top:120px;left:8px}}
-#wheel{position:absolute;left:50%;top:50%;width:0;height:0;z-index:15;pointer-events:none;transform:scale(var(--mz,1));transform-origin:0 0}
+#wheel{position:absolute;left:50%;top:50%;width:0;height:0;z-index:15;pointer-events:none;transform:scale(calc(var(--mz,1)*var(--wk,1)));transform-origin:0 0}
 #pause,#settings,#end{z-index:25}
-#wheel::before{content:'';position:absolute;left:-183px;top:-183px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(10,20,30,.78) 55%,rgba(10,20,30,.35) 100%);border:3px solid rgba(255,255,255,.15)}
+#wheel::before{content:'';position:absolute;left:calc(-3px - var(--wr,180px));top:calc(-3px - var(--wr,180px));width:calc(2*var(--wr,180px));height:calc(2*var(--wr,180px));border-radius:50%;background:radial-gradient(circle,rgba(10,20,30,.78) 55%,rgba(10,20,30,.35) 100%);border:3px solid rgba(255,255,255,.15)}
 #wheel .wsl{position:absolute;width:44px;height:44px;margin:-25px 0 0 -25px;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:3px solid #0b2f42;border-bottom-color:var(--c,#fff);display:flex;align-items:center;justify-content:center;transition:transform .08s}
 #wheel .wsl svg{width:27px;height:27px}
 #wheel .wsl b{position:absolute;top:-6px;right:-8px;font:800 10px var(--body);background:rgba(0,0,0,.7);color:#fff;border-radius:8px;padding:0 4px}#wheel .wsl b:empty{display:none}
@@ -287,7 +287,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 #joy i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.34);border:2px solid rgba(255,255,255,.6);pointer-events:none}
 @media (max-height:520px),(pointer:coarse){#wind{left:128px;top:34px}}
 @media (max-height:520px){
- #wlist{grid-template-columns:repeat(5,50px);gap:5px}
+ #wlist{grid-template-columns:repeat(var(--wc,5),50px);gap:5px}
  .wbtn{height:50px;width:50px;border-radius:12px}.wbtn svg{width:26px;height:26px}
  #weapons{padding:8px}
 }
@@ -370,7 +370,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Archipel</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff" hidden><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-01g-r187</div>
+    <div id="ver">v2026-12-01h-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -2918,7 +2918,7 @@ function pollPad(dt){
   if(pr(8)&&live)$('teams').classList.toggle('open');
   if(live&&st.phase==='aim'&&wbox.classList.contains('open')){
     const items=[...$('wlist').children],n=items.length;let c=st.inv===undefined?st.wp:st.inv;
-    if(pr(14))c=Math.max(0,c-1);if(pr(15))c=Math.min(n-1,c+1);if(pr(12))c=Math.max(0,c-5);if(pr(13))c=Math.min(n-1,c+5);
+    if(pr(14))c=Math.max(0,c-1);if(pr(15))c=Math.min(n-1,c+1);if(pr(12))c=Math.max(0,c-WCOLS);if(pr(13))c=Math.min(n-1,c+WCOLS);
     {const m1=Math.hypot(lx,ly),m2=Math.hypot(rx,ry),sx=m2>m1?rx:lx,sy=m2>m1?ry:ly;if(Math.max(m1,m2)>.55)c=Math.round(((Math.atan2(sx,-sy)+6.2832)%6.2832)/6.2832*n)%n;}
     st.inv=c;
     if(pr(0)||pr(1)||pr(3)){if(pr(0))selectWeapon(c);wbox.classList.remove('open');st.inv=undefined;items.forEach(b=>b.classList.remove('cur'));}
@@ -3349,13 +3349,16 @@ const DESC=['Kraft laden, fliegt im Bogen, Wind wirkt · 48','Explodiert nach 3 
 SVGI.push(sv(`<ellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='#ff9a3a' stroke-width='3' transform='rotate(-20 16 16)'/><circle cx='16' cy='16' r='8' fill='#14101e' ${O}/><ellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='#b06aff' stroke-width='2' stroke-dasharray='14 40' transform='rotate(-20 16 16)'/>`));CAT.push('#b06aff');DESC.push('Saugt alles an, frisst einen Krater, implodiert nach 4,6 s · 70');
 SVGI.push(sv(`<path d='M6 4 Q4 16 14 18' fill='none' stroke='#e6d2a0' stroke-width='3' stroke-linecap='round'/><path d='M14 18 Q24 20 22 28 M22 28 l5 -3 M22 28 l-4 -3' fill='none' stroke='#aab4bd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>`));CAT.push('#c9a066');DESC.push('Ans Gelände schießen, schwingen: W ranziehen, S ablassen, A/D pendeln, Enter loslassen');
 const wbox=$('weapons');
+/* Tabelle: Spaltenzahl aus der Waffenanzahl (immer max. 3 Zeilen, damit sie am Handy ins Bild passt) */
+const WCOLS=Math.max(5,Math.ceil(WEAPONS.length/3));$('wlist').style.setProperty('--wc',WCOLS);
 WEAPONS.forEach((W,i)=>{
   const b=document.createElement('button');b.className='wbtn';b.type='button';
   b.innerHTML='<kbd>'+W.key+'</kbd><span class="ic">'+SVGI[i]+'</span><span class="nm"></span>';b.style.setProperty('--c',CAT[i]);
   b.addEventListener('click',()=>selectWeapon(i));b.addEventListener('mouseenter',()=>winfo(i));$('wlist').appendChild(b);
 });
 const wheel=document.createElement('div');wheel.id='wheel';wheel.hidden=true;$('game').appendChild(wheel);
-(function(){const n=WEAPONS.length,R=150;wheel.innerHTML='<div id="wcen"></div>';
+/* Waffenrad: Radius aus der Waffenanzahl (Felder 50 px + 12 px Abstand); wird der Kreis zu groß für 412 px Höhe, schrumpft das ganze Rad (--wk) */
+(function(){const n=WEAPONS.length,R=Math.max(150,62/(2*Math.sin(Math.PI/n))),RO=R+33;wheel.style.setProperty('--wr',(R+30)+'px');wheel.style.setProperty('--wk',Math.min(1,196/RO).toFixed(3));wheel.innerHTML='<div id="wcen"></div>';
   WEAPONS.forEach((W,i)=>{const a=i/n*6.2832,d=document.createElement('div');d.className='wsl';d.style.left=(Math.sin(a)*R)+'px';d.style.top=(-Math.cos(a)*R)+'px';d.style.setProperty('--c',CAT[i]);d.innerHTML=SVGI[i]+'<b></b>';wheel.appendChild(d);});})();
 function updateWheel(c){wheel.hidden=false;$('inv').classList.add('pw');const am=st.ammo&&st.ammo[st.team];
   [...wheel.querySelectorAll('.wsl')].forEach((d,i)=>{const W=WEAPONS[i],has=am&&W.id in am;d.classList.toggle('cur',i===c);d.style.opacity=(lockedW(W)||has&&am[W.id]<=0)?.35:'';d.lastChild.textContent=has?'\u00d7'+am[W.id]:'';});
