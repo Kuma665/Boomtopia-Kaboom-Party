@@ -12,7 +12,8 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #padhint{position:fixed;z-index:55;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px));font:700 clamp(11px,3vh,16px)/1 system-ui,sans-serif;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);pointer-events:none;display:flex;align-items:center;gap:.35em}
 #padhint[hidden]{display:none}
 .psg{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:1.4em;height:1.4em;border-radius:50%;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.45);font:800 .78em/1 system-ui,sans-serif;color:#fff;box-sizing:border-box}
-.psg svg{width:.95em;height:.95em}
+.psg svg{width:.95em;height:.95em;display:block}
+.psg.pt{width:auto;padding:0 .45em;border-radius:.7em}
 .psg.xb-a{color:#7ddc5a}.psg.xb-b{color:#ff6b6b}.psg.xb-x{color:#5aa8ff}.psg.xb-y{color:#ffd23f}
 body.haspad #touch{display:none!important}
 @media (pointer:coarse){kbd,.keysbox{display:none!important}}
@@ -371,7 +372,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-01y-r187</div>
+    <div id="ver">v2026-12-01z-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -2945,7 +2946,7 @@ function pollPad(dt){
   }
   padPrevs[g.index]=g.buttons.map(b=>b.pressed);
 }
-window.addEventListener('gamepadconnected',e=>{const ps=/054c|dualshock|dualsense|wireless controller|playstation/i.test(e.gamepad.id||'');st.ps=ps;toast(UI_T.toast.padOn(ps));if(ps){const dt=[...document.querySelectorAll('.keys dt')].find(x=>x.textContent==='Controller');if(dt)dt.nextElementSibling.textContent='Sticks laufen und zielen, ✕ Sprung (Stick = Richtung, in der Luft steuerbar), ○ Rückwärtssalto (beim Laden: Schuss abbrechen), L2 halten = Ego-Zielen, R2 kurz = Schuss mit Vorwahl / halten = laden, Steuerkreuz ↑↓ antippen = Kraft (halten = Zoom), △ Waffenrad (Stick wählen, ✕ bestätigen)';}});
+window.addEventListener('gamepadconnected',e=>{const ps=(/054c|dualshock|dualsense|wireless controller|playstation/i.test(e.gamepad.id||'')&&!/xbox|045e|xinput/i.test(e.gamepad.id||''));st.ps=ps;toast(UI_T.toast.padOn(ps));if(ps){const dt=[...document.querySelectorAll('.keys dt')].find(x=>x.textContent==='Controller');if(dt)dt.nextElementSibling.textContent='Sticks laufen und zielen, ✕ Sprung (Stick = Richtung, in der Luft steuerbar), ○ Rückwärtssalto (beim Laden: Schuss abbrechen), L2 halten = Ego-Zielen, R2 kurz = Schuss mit Vorwahl / halten = laden, Steuerkreuz ↑↓ antippen = Kraft (halten = Zoom), △ Waffenrad (Stick wählen, ✕ bestätigen)';}});
 function updatePadInfo(){const L=padList(),e=$('padtxt');if(e){e.parentNode.hidden=!L.length;e.textContent=L.length?L.length+' verbunden: '+L.map((p,i)=>'🎮'+(i+1)).join(' '):'keiner erkannt – Taste am Controller drücken';}}
 window.addEventListener('gamepadconnected',updatePadInfo);window.addEventListener('gamepaddisconnected',updatePadInfo);updatePadInfo();
 
@@ -4103,16 +4104,16 @@ const UI_T={ok:'OK',back:'Zurück',rot:'Bitte das Handy quer halten',mute:'Ton a
  toast:{freeCamPad:()=>'Freie Kamera: linker Stick bewegen, rechter Stick drehen, '+psgH('r2')+' '+psgH('l2')+' hoch/runter, '+psgH('b')+' zurück',fall:'Fallschaden! Zug vorbei',air:'Piñata-Regen!',noAmmo:'Keine Munition',noHit:'Kein Ziel getroffen',drill:'Bohrer l00e4uft! Leertaste = Stopp',sheep:'Nochmal Feuer = Ente sprengen',run:'Lauf weg!',meteor:'Meteoritenregen! Achtung!',aimOff:'Zielhilfe ist aus (Einstellungen)',camBack:'Kamera folgt wieder',cancel:'Schuss abgebrochen',banana:'Popcorn!',mine:'Mine gelegt',hole:'Schwarzes Loch!',implode:'Implosion!',noGrip:'Kein Halt',rope:'Enterhaken! W ranziehen, S ablassen, A/D schwingen, Enter loslassen',spectate:'Zuschauer-Modus',endTurn:'Backspace halten = Zug beenden',mouseAim:'Maus-Zielen: halten = laden, loslassen = Feuer',lateR:(n,r)=>n+' erst ab Runde '+r,power:p=>'Kraft '+p+'%',invY:o=>o?'Y invertiert':'Y normal',comic:o=>o?'Comic-Look an':'Comic-Look aus',retreat:d=>d?'Rückzug! Treffer: -'+d:'Rückzug!',padOn:ps=>ps?'PS-Controller verbunden':'Controller verbunden',crate:hp=>hp?'Gesundheitskiste fällt!':'Waffenkiste fällt!',turn:n=>n+' ist dran',sdArm:(l,w,m)=>'Party-Finale: '+(w&&m?l+' steigt, Meteoriten fallen!':w?l+' steigt!':'Meteoriten fallen!'),padMiss:n=>'Controller '+n+' fehlt – Tastatur geht'},
 
  helpBtn:'Anleitung',
- helpGoal:['Ziel','Die Teams spielen reihum. Wer zuletzt noch Figuren hat, gewinnt.'],
- helpMove:'Laufen',helpAim:'Zielen',helpFire:'Schießen',helpJump:'Springen',helpWeap:'Waffe & Kamera',
- helpTouch:{move:'Joystick links',aim:'Auf dem Bild wischen',fire:'Feuer halten = laden, loslassen = Schuss',jump:'Sprung-Knopf',weap:'Waffe-Knopf, Kamera-Knopf'},
- helpKey:{move:'W A S D',aim:'Maus oder Pfeiltasten',fire:'Maus oder Leertaste halten, loslassen = Schuss',jump:'Enter (Salto: B)',weap:'1–0 oder Tab · Kamera Q E / C'},
- helpPad:()=>({move:'Linker Stick',aim:'Rechter Stick',fire:psgH('r2')+' halten, loslassen = Schuss',jump:psgH('a')+' Sprung · '+psgH('b')+' Salto',weap:psgH('y')+' Waffenrad'})};
-function padIsPS(){const L=padList();const g=L.find(p=>p.index===padLast)||L[0];return !!g&&/054c|dualshock|dualsense|wireless controller|playstation/i.test(g.id||'');}
+ helpGoal:['Ziel','Die Teams sind reihum dran: laufen, zielen, schießen. Wer zuletzt noch Figuren hat, gewinnt.'],
+ helpMove:'Laufen & Springen',helpAim:'Zielen',helpFire:'Schießen',helpWeap:'Waffen',helpCam:'Kamera & Pause',
+ helpTouch:{move:'Joystick links laufen<br>Sprung-Knopf springen',aim:'Auf dem Bild wischen',fire:'Feuer halten = Kraft laden<br>loslassen = Schuss',weap:'Waffe-Knopf = nächste Waffe<br>Waffen-Feld antippen = Liste',cam:'Kamera-Knopf = freie Kamera, nochmal = zurück<br>Zurück-Taste = Pause'},
+ helpKey:{move:'W A S D laufen<br>Enter springen (halten = höher) · B Salto',aim:'Maus (ins Bild klicken) oder Pfeiltasten<br>Z / rechte Maustaste = Ego-Sicht · F = nächster Gegner',fire:'Leertaste / linke Maustaste halten, loslassen = Schuss<br>Entf / Mittelklick = abbrechen',weap:'1 … 0 wählen · Tab nächste<br>R letzte · G Liste',cam:'Mausrad Zoom · Q E drehen · C zurück<br>V freie Kamera · P / Esc Pause'},
+ helpPad:()=>({move:'Linker Stick laufen<br>'+psgH('a')+' springen (halten = höher) · '+psgH('b')+' Salto',aim:'Rechter Stick<br>'+psgH('l2')+' halten = Ego-Sicht · '+psgH('l3')+' nächster Gegner',fire:psgH('r2')+' halten = Kraft laden, loslassen = Schuss<br>'+psgH('b')+' beim Laden = abbrechen',weap:psgH('y')+' Waffenrad<br>'+psgH('l1')+' '+psgH('r1')+' vorige / nächste',cam:'Steuerkreuz ↑↓ halten = Zoom<br>'+psgH('r3')+' freie Kamera · '+psgH('opt')+' Pause'})};
+function padIsPS(){const L=padList();const g=L.find(p=>p.index===padLast)||L[0];return !!g&&(/054c|dualshock|dualsense|wireless controller|playstation/i.test(g.id||'')&&!/xbox|045e|xinput/i.test(g.id||''));}
 /* Tastenname passend zum Controller (PS: ✕○□△ L1…, sonst Xbox: A B X Y LB…) */
-function PB(k){const ps=padIsPS(),m={a:['✕','A'],b:['○','B'],x:['□','X'],y:['△','Y'],l1:['L1','LB'],r1:['R1','RB'],l2:['L2','LT'],r2:['R2','RT']}[k];return m?m[ps?0:1]:k;}
+function PB(k){const ps=padIsPS(),m={a:['✕','A'],b:['○','B'],x:['□','X'],y:['△','Y'],l1:['L1','LB'],r1:['R1','RB'],l2:['L2','LT'],r2:['R2','RT'],l3:['L3','LS'],r3:['R3','RS'],opt:['Options','Menü']}[k];return m?m[ps?0:1]:k;}
 /* Tastensymbol als runde Plakette (PS-Zeichen per SVG gezeichnet) */
-function psgH(k){if(!padIsPS())return '<span class="psg xb xb-'+k+'">'+PB(k)+'</span>';
+function psgH(k){if(!/^[abxy]$/.test(k))return '<span class="psg pt">'+PB(k)+'</span>';if(!padIsPS())return '<span class="psg xb xb-'+k+'">'+PB(k)+'</span>';
  const s={a:'<path d="M5 5L15 15M15 5L5 15" stroke="#7fb2ff"/>',b:'<circle cx="10" cy="10" r="5.6" stroke="#ff6f7d" fill="none"/>',x:'<rect x="4.8" y="4.8" width="10.4" height="10.4" stroke="#f08fd8" fill="none"/>',y:'<path d="M10 4L16 15H4Z" stroke="#4fe0c0" fill="none" stroke-linejoin="round"/>'}[k];
  return '<span class="psg"><svg viewBox="0 0 20 20" stroke-width="2.4" stroke-linecap="round">'+s+'</svg></span>';}
 /* Vollbild + Querformat, nach jeder Eingabe erneut versuchen */
@@ -4156,7 +4157,7 @@ addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat&&(st.mode!=='play'|
 /* Credits: Tippen auf die Versionsnummer */
 $('credList').innerHTML=UI_T.cred.map(t=>'<li>'+t+'</li>').join('');
 $('ver').addEventListener('click',()=>{$('credits').hidden=false;});$('credOk').addEventListener('click',()=>{$('credits').hidden=true;});
-function openHelp(){const hp=padList().length>0,tc=matchMedia('(pointer:coarse)').matches,T=hp?UI_T.helpPad():tc?UI_T.helpTouch:UI_T.helpKey,G=UI_T.helpGoal;$('helpT').textContent=UI_T.helpBtn;$('helpGrid').innerHTML='<div><b>'+G[0]+'</b>'+G[1]+'</div>'+[['helpMove','move'],['helpAim','aim'],['helpFire','fire'],['helpJump','jump'],['helpWeap','weap']].map(a=>'<div><b>'+UI_T[a[0]]+'</b>'+T[a[1]]+'</div>').join('');$('help').hidden=false;}
+function openHelp(){const hp=padList().length>0,tc=matchMedia('(pointer:coarse)').matches,T=hp?UI_T.helpPad():tc?UI_T.helpTouch:UI_T.helpKey,G=UI_T.helpGoal;$('helpT').textContent=UI_T.helpBtn;$('helpGrid').innerHTML='<div><b>'+G[0]+'</b>'+G[1]+'</div>'+[['helpMove','move'],['helpAim','aim'],['helpFire','fire'],['helpWeap','weap'],['helpCam','cam']].map(a=>'<div><b>'+UI_T[a[0]]+'</b>'+T[a[1]]+'</div>').join('');$('help').hidden=false;}
 document.querySelectorAll('[data-t]').forEach(e=>{const v=UI_T.s[e.dataset.t];if(v!=null)e.textContent=v;});
 $('bHelp').addEventListener('click',openHelp);$('helpOk').addEventListener('click',()=>{$('help').hidden=true;});
 /* Grafik Auto: startet hoch (Handy: mittel) und geht runter, wenn es ruckelt */
