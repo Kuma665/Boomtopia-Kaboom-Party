@@ -382,7 +382,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-02p-r187</div>
+    <div id="ver">v2026-12-02q-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -1644,18 +1644,22 @@ function makeWorm(team,name,x,z){
 
 /* ---------- Spielzustand ---------- */
 const G=30,GBM=10,GBZ=16;
+/* Flugphysik je Geschoss (g Schwerkraft, w Windanteil, d Luftwiderstand pro s) – gemeinsam für Flug, Zielvorschau und CPU */
+const PH_BZ={g:GBZ,w:.5,d:.1},PH_BM={g:GBM,w:0,d:0},PH_GR={g:24,w:.4,d:.06},PH_0={g:G,w:0,d:0},_pn=new V3();
+function pph(k){return k==='baz'?PH_BZ:k==='bom'?PH_BM:(k==='gre'||k==='hol'||k==='ban'||k==='bho')?PH_GR:PH_0;}
+function projStep(v,k,h,wk){const f=pph(k);v.y-=f.g*h;if(f.w){v.x+=st.wind.x*f.w*wk*h;v.z+=st.wind.z*f.w*wk*h;}if(f.d)v.multiplyScalar(1-f.d*h);}
 const WEAPONS=[
   {id:'baz',name:'Bazooka',key:'1',r:4.2,dmg:48,v0:14,v1:62},
-  {id:'gre',name:'Granate',key:'2',r:4.6,dmg:52,v0:2,v1:38},
+  {id:'gre',name:'Granate',key:'2',r:4.6,dmg:52,v0:2,v1:35},
   {id:'sho',name:'Schrotflinte',key:'3',r:1.3,dmg:9,v0:0,v1:0},
-  {id:'hol',name:'Disco-Kugel',key:'4',r:9,dmg:100,v0:2,v1:38},
+  {id:'hol',name:'Disco-Kugel',key:'4',r:9,dmg:100,v0:2,v1:35},
   {id:'dyn',name:'Dynamit',key:'5',r:6.5,dmg:75,v0:0,v1:0},
   {id:'air',name:'Piñata-Regen',key:'6',r:0,dmg:0,v0:8,v1:26},
   {id:'pun',name:'Quietschhammer',key:'7',r:2,dmg:30,v0:0,v1:0},
-  {id:'ban',name:'Popcorn-Bombe',key:'8',r:3,dmg:34,v0:2,v1:38},
+  {id:'ban',name:'Popcorn-Bombe',key:'8',r:3,dmg:34,v0:2,v1:35},
   {id:'min',name:'Mine',key:'9',r:5,dmg:55,v0:0,v1:0},
   {id:'she',name:'Aufzieh-Ente',key:'0',r:5,dmg:60,v0:0,v1:0},{id:'sni',name:'Scharfschütze',key:'ß',r:1.1,dmg:45,v0:0,v1:0},{id:'tel',name:'Teleporter',key:'´',r:0,dmg:0,v0:0,v1:0},{id:'bor',name:'Bohrer',key:'#',r:1.6,dmg:20,v0:0,v1:0},
-  {id:'bho',name:'Schwarzes Loch',key:'+',r:0,dmg:0,v0:2,v1:26},
+  {id:'bho',name:'Schwarzes Loch',key:'+',r:0,dmg:0,v0:2,v1:24},
   {id:'rop',name:'Enterhaken',key:'X',r:0,dmg:0,v0:0,v1:0}
 ];
 /* Gelände: ab dieser Steigung (1 = 45°) kann kein Wurm stehen, er rutscht ab; Gehen bergauf nur knapp darunter */
@@ -2175,25 +2179,27 @@ function updateProjs(dt){
     const steps=Math.max(1,Math.ceil(p.vel.length()*dt/0.5)),h=dt/steps;
     let done=false;
     for(let s=0;s<steps&&!done;s++){
-      p.vel.y-=(p.kind==='baz'?GBZ:p.kind==='bom'?GBM:G)*h;
-      if(p.kind==='gre'||p.kind==='hol'||p.kind==='ban'||p.kind==='bho'){p.vel.x+=st.wind.x*.4*h;p.vel.z+=st.wind.z*.4*h;}
-      if(p.kind==='baz'){p.vel.x+=st.wind.x*.5*h;p.vel.z+=st.wind.z*.5*h;}
-      
+      projStep(p.vel,p.kind,h,1);
       p.pos.addScaledVector(p.vel,h);
       const gh=hAt(p.pos.x,p.pos.z);
       if(p.pos.y<WATER&&gh<WATER){splash(p.pos);removeProj(i);done=true;break;}
       if(p.pos.y<gh){
         if(p.kind==='baz'||p.kind==='bom'){explode(p.pos.clone(),W);removeProj(i);done=true;break;}
-        const n=nAt(p.pos.x,p.pos.z,new V3()),vn=p.vel.dot(n);
+        const n=nAt(p.pos.x,p.pos.z,_pn),vn=p.vel.dot(n);
         if(p.kind==='ban'&&!p.hit){p.hit=1;S3('ahh',p.pos,40);floatText('Popp!',p.pos.clone().add(new V3(0,1.3,0)),'#ffe94a');const tg=p.vel.clone().addScaledVector(n,-vn);p.vel.copy(tg).multiplyScalar(1.1).addScaledVector(n,-vn*.2);dust(p.pos,5);}
         else{
           if(p.kind==='bmi'&&!p.hit){p.hit=1;if(clock-kgLast>.1){kgLast=clock;S3('kicher',p.pos,30);}}
-          /* Abprall: Normalanteil (vn<0) mit Federung e zurück, Rutschanteil mit Reibung fr; Granaten etc. dumpf, Popcorn-Flocken lebhafter, kleine Aufpralle hüpfen gar nicht */
-          const fl=p.kind==='bmi',e=fl?.5:(vn>-5?0:.28),fr=fl?.65:.5;
-          p.vel.addScaledVector(n,-vn).multiplyScalar(fr).addScaledVector(n,-vn*e);
+          /* Abprall: Normalanteil weg, bei echtem Aufprall mit Federung e zurück und Reibung fr einmalig;
+             sonst rollen/rutschen mit sanfter Rollreibung (Hangabtrieb kommt von der Schwerkraft) */
+          const fl=p.kind==='bmi',imp=-vn;p.vel.addScaledVector(n,-vn);
+          if(imp>2.5){
+            const e=fl?.5:(p.kind==='hol'||p.kind==='dyn')?.3:p.kind==='air'?.28:.5,fr=fl?.65:.5;
+            p.vel.multiplyScalar(fr).addScaledVector(n,imp*e);
+            if(imp>4&&clock-(p.kl||0)>.12){p.kl=clock;S3('klonk',p.pos,30);}
+          }else p.vel.multiplyScalar(Math.max(0,1-4*h));
         }
         p.pos.y=gh+0.05;
-        if(p.vel.length()<(p.kind==='bmi'?1.5:2.6))p.vel.set(0,0,0);else S3('klonk',p.pos,30);
+        if(p.vel.lengthSq()<.36)p.vel.set(0,0,0);
       }
       if((p.kind==='baz'||p.kind==='bom')&&p.age>0.2){
         for(const w of worms){
@@ -2831,10 +2837,10 @@ function updateComfort(dt){
   if(live&&!st.cpuTurn&&!st.noFire&&CHW.includes(W.id)&&AL>=1&&(st.charging||preOn())){
     /* Vorschau immer an: beim Laden mit aktueller Kraft, sonst mit der Vorwahl-Kraft (blasser) */
     const pw0=st.charging?st.power:prePow();
-    const dir=aimDir(st.ay,st.pitch),p=muzzleOf(st.worm,dir),v=dir.multiplyScalar(lerp(W.v0,W.v1,pw0)),g=W.id==='baz'?GBZ:G,wkk=W.id==='baz'?.5:.4,lim=AL===2?trail.length:16;let n=0,hit=false;
+    const dir=aimDir(st.ay,st.pitch),p=muzzleOf(st.worm,dir),v=dir.multiplyScalar(lerp(W.v0,W.v1,pw0)),lim=AL===2?trail.length:16;let n=0,hit=false;
     const below=q=>q.y<hAt(q.x,q.z)||(q.y<WATER&&hAt(q.x,q.z)<WATER);
     for(let s=0;s<320;s++){
-      v.y-=g*.05;v.x+=st.wind.x*wkk*.05;v.z+=st.wind.z*wkk*.05;
+      projStep(v,W.id,.05,1);
       const pv=p.clone();p.addScaledVector(v,.05);
       if(below(p)){const m=new V3();for(let k=0;k<9;k++){m.lerpVectors(pv,p,.5);if(below(m))p.copy(m);else pv.copy(m);}hit=true;break;}
       if(n<lim&&s%3===2){trail[n].position.copy(p);trail[n].material.opacity=Math.max(.2,(st.charging?.85:.5)-n*.015);trail[n].scale.setScalar(.14*kz(p));trail[n].visible=true;n++;}
@@ -3394,7 +3400,7 @@ function simShot(w,yaw,pitch,power,wk){
   wk=wk===undefined?1:wk;
   const W=WEAPONS[0],dir=aimDir(yaw,pitch),pos=muzzleOf(w,dir),vel=dir.multiplyScalar(lerp(W.v0,W.v1,power)),h=1/60;
   for(let i=0;i<600;i++){
-    vel.y-=GBZ*h;vel.x+=st.wind.x*.5*h*wk;vel.z+=st.wind.z*.5*h*wk;
+    projStep(vel,'baz',h,wk);
     const pv=pos.clone();
     pos.addScaledVector(vel,h);
     const gh=hAt(pos.x,pos.z);
@@ -3414,9 +3420,9 @@ function setPre(v){const W=WEAPONS[st.wp];(st.lp=st.lp||{})[st.team+W.id]=Math.m
 function nudgePre(d){const W=WEAPONS[st.wp];if(aimLv()<1||!(W.v1>W.v0)||st.charging)return;setPre(prePow()+d);toast(UI_T.toast.power(Math.round(prePow()*100)));}
 function simArc(w,yaw,pitch,power,idx,wk){
   wk=wk===undefined?1:wk;
-  const W=WEAPONS[idx],bz=W.id==='baz',dir=aimDir(yaw,pitch),pos=muzzleOf(w,dir),vel=dir.multiplyScalar(lerp(W.v0,W.v1,power)),h=1/50,g=bz?GBZ:G,wf=(bz?.5:.4)*wk;
+  const W=WEAPONS[idx],bz=W.id==='baz',dir=aimDir(yaw,pitch),pos=muzzleOf(w,dir),vel=dir.multiplyScalar(lerp(W.v0,W.v1,power)),h=1/50;
   for(let i=0;i<500;i++){
-    vel.y-=g*h;vel.x+=st.wind.x*wf*h;vel.z+=st.wind.z*wf*h;pos.addScaledVector(vel,h);
+    projStep(vel,W.id,h,wk);pos.addScaledVector(vel,h);
     const gh=hAt(pos.x,pos.z);if(pos.y<gh||(pos.y<WATER&&gh<WATER))return pos;
   }
   return pos;
