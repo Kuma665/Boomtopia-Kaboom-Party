@@ -382,7 +382,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-02k-r187</div>
+    <div id="ver">v2026-12-02l-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -1672,11 +1672,12 @@ const cmtEl=document.createElement('div');cmtEl.id='cmt';$('game').appendChild(c
 /* Priorität: 3 = immer sofort, 2 = Abschüsse (unterbricht Geplauder), 1 = Treffer usw., 0 = Geplauder.
    Ist der Kommentator noch am Reden, wartet höchstens EIN Spruch (der wichtigste, max. 4 s alt) und kommt danach (cmtTick in baseTick). */
 const CMP={win:3,draw:3,sd:3,sdM:3,start:3,kill:2,own:2,self:2,water:2,ownWater:2,out:2,last:2,multi:2,double:2,triple:2,first:2,snipe:2,underdog:2,
+ revenge:2,streak:2,own2:2,water2:2,waterA:2,duel:2,solo1:2,tie:1,lead:1,near:1,
  turn:0,cpu:0,wind:0,lowhp:0,hurry:0,sleep:0,boring:0,fire:0,drop:0,skip:0};
 let cmtBusy=0,cmtCurP=-1,cmtQ=null;
 /* Wie oft (Normal; Viel = ×1,7): Zufallsanteil je Anlass. Betonung: CMH aufgeregt, CML gelangweilt. Regler chips data-k=cmt: 0 aus, 2 wenig, 1 normal, 3 viel */
 const CMCH={turn:.55,cpu:.55,fire:.45,drop:.5,crate:.6,heal:.6,hit:.5,miss:.6,hurry:.7};
-const CMH={kill:1,own:1,self:1,water:1,ownWater:1,out:1,multi:1,double:1,triple:1,first:1,snipe:1,underdog:1,big:1,win:1,sd:1,sdM:1,start:1};
+const CMH={kill:1,own:1,self:1,water:1,ownWater:1,out:1,multi:1,double:1,triple:1,first:1,snipe:1,underdog:1,big:1,win:1,sd:1,sdM:1,start:1,revenge:1,streak:1,own2:1,water2:1,waterA:1,duel:1,solo1:1,tie:1,near:1};
 const CML={boring:1,sleep:1,skip:1,lowhp:1};
 function cmtLevel(){const b=document.querySelector('.chips[data-k=cmt] .on');return b?+b.dataset.v:1;}
 function cmt(k,ctx){
@@ -1703,6 +1704,17 @@ function cmtTick(){
   if(Date.now()-q.t<4000&&st.mode==='play'&&!paused)cmtPlay(q.k,q.ctx,q.p);
 }
 const cmtLast={};
+/* Spielstand bei Zugbeginn: jeder Zustand nur einmal (st.cmM.s). Gibt Anlass-Schlüssel oder '' zurück */
+function cmtScore(){
+  const M=st.cmM||(st.cmM={kb:{},own:{},str:{},wet:0}),S=M.s||(M.s={}),al=ACT().map((t,i)=>aliveOf(i).length).filter(n=>n>0);
+  if(al.length<2)return '';
+  if(al.length===2&&al[0]===1&&al[1]===1&&st.nt*st.n>2&&!S.solo1){S.solo1=S.duel=1;return 'solo1';}
+  if(al.length===2&&st.nt>=3&&!S.duel){S.duel=1;S.tie=al.join();return 'duel';}
+  const so=al.slice().sort((a,b)=>b-a),sig=al.join();
+  if(so[0]===so[so.length-1]&&so[0]<st.n&&S.tie!==sig){S.tie=sig;return 'tie';}
+  if(so[0]-so[1]>=2&&!S.lead){S.lead=1;return 'lead';}
+  return '';
+}
 function toast(t,html){const e=$('toast');if(html)e.innerHTML=t;else e.textContent=t;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');}
 function aimDir(yaw,pitch,out){const c=Math.cos(pitch);return (out||new V3()).set(-Math.sin(yaw)*c,Math.sin(pitch),-Math.cos(yaw)*c);}
 function muzzleOf(w,dir){const m=w.pos.clone().add(new V3(0,1.05,0)).addScaledVector(dir,1.3);m.y=Math.max(m.y,hAt(m.x,m.z)+.35);return m;}
@@ -1729,9 +1741,14 @@ function kill(w,water){
     ln=water?(own?'Selbst versenkt!':'Im Wasser versenkt!'):own?'Eigentor!':(st.kE||0)>=3?'Dreifach-Kill!':(st.kE||0)===2?'Doppel-Kill!':'Abschuss!';
     /* Kommentator-Anlass: wichtigster zuerst */
     const kE=st.kE||0,me=at===w,first=!own&&!st.fb,far=!own&&at&&at.pos.distanceTo(w.pos)>32,solo=!own&&at&&aliveOf(TEAMS.indexOf(at.team)).length===1;if(!own)st.fb=1;
+    /* Gedächtnis (st.cmM, pro Spiel): Rache, Serie, zweites Eigentor, Pool-Gags. Meteore zählen nicht als Schütze */
+    const M=st.cmM||(st.cmM={kb:{},own:{},str:{},wet:0}),ti=at?TEAMS.indexOf(at.team):-1,mh=!!st.metHit||st.phase!=='fire';let rev=false,own2=false,wetA=false; /* nur nach echtem Schuss (nicht beim Zielen/Rutschen am Anfang) */
+    if(at&&!mh){if(!own){rev=M.kb[ti]===w;if(rev)delete M.kb[ti];M.kb[TEAMS.indexOf(w.team)]=at;}else{M.own[ti]=(M.own[ti]||0)+1;own2=!me&&M.own[ti]>=2;}}
+    if(water){M.wet++;if(at&&!own&&!mh){wetA=(at.cmWet||0)>=1;at.cmWet=(at.cmWet||0)+1;}}
+    const wet2=water&&M.wet>=2,streak=!own&&!mh&&kE===1&&(M.str[ti]||0)>=1;
     const ctx={n:w.name,a:at?at.name:'',t:w.team.label,s:at?at.team.label:''};
     setTimeout(()=>{if(st.mode==='play'){toast(ln);const nl=worms.filter(o=>o.alive&&o.team===w.team).length;
-      cmt(water?(own?'ownWater':'water'):me?'self':own?'own':nl===0?'out':kE>=3?'triple':kE===2?'double':first?'first':far?'snipe':solo?'underdog':nl===1?'last':'kill',ctx);}},350);}
+      cmt(water?(own?(own2?'own2':'ownWater'):wetA?'waterA':wet2?'water2':'water'):me?'self':own?(own2?'own2':'own'):nl===0?'out':kE>=3?'triple':kE===2?'double':rev?'revenge':first?'first':streak?'streak':far?'snipe':solo?'underdog':nl===1?'last':'kill',ctx);}},350);}
   w.alive=false;w.hp=0;w.g.visible=false;hudDirty=true;if(!worms.some(o=>o.alive&&o.team===w.team))st.slo=2.4;spawnGhost(w.pos,w.team.hex);if(!water&&hAt(w.pos.x,w.pos.z)>WATER+.4)graveQ.push(w);
   if(water){splash(w.pos);floatText(TH.plop,new V3(w.pos.x,WATER+2,w.pos.z),'#ffffff');}
   else{boom(w.pos.clone().add(new V3(0,.8,0)),1.6);S3('boom',w.pos,70);floatText('KO',w.pos.clone().add(new V3(0,2.4,0)),'#ffffff');}
@@ -1881,6 +1898,8 @@ function explode(pos,W){
     const c=w.pos.clone().add(new V3(0,.8,0)),d=c.distanceTo(pos);
     if(d<R){const f=1-d/R,dm=Math.max(1,Math.round(W.dmg*f));hurt(w,dm,c.sub(pos).normalize(),f);hits++;if(dm>bigD)bigD=dm;}
   }
+  /* Knapp vorbei: kein Treffer, aber ein Gegner steht dicht dran (für den Kommentator beim Fehlschuss) */
+  if(!hits&&!st.metHit&&st.mode==='play'&&st.worm){let nd=R+2.5,nw=null;for(const w of worms){if(!w.alive||w.team===st.worm.team)continue;const d=Math.hypot(w.pos.x-pos.x,w.pos.y+.8-pos.y,w.pos.z-pos.z);if(d<nd){nd=d;nw=w;}}if(nw)st.nearM=nw.name;}
   /* Zeitlupe bei großen Treffern (auch Granate, Dynamit usw., nicht nur Rakete): kurz, damit der Flug sichtbar wird */
   if(bigD>=35)st.slo=Math.max(st.slo||0,bigD>=60?.7:.45);
   if(hits>=2){cbN=hits;S_('combo');cmt('multi');}
@@ -3286,12 +3305,13 @@ function startTurn(){releaseRope();wMenuClose();
   const w=st.worm;
   st.ay=w.yaw;camYaw=w.yaw;st.rc=0;
   st.look=w.pos.clone();
-  st.noFire=false;st.retreated=false;st.fused=false;st.dmgTurn=0;st.dE=st.dS=st.kE=st.kS=0;
+  st.noFire=false;st.retreated=false;st.fused=false;st.dmgTurn=0;st.dE=st.dS=st.kE=st.kS=0;st.nearM='';
   st.turns=(st.turns||0)+1;
   if(sdOn()&&st.turns>st.n*5*st.nt){const fw=sdW(),fm=sdM();if(fw)st.waterT=Math.min(22,st.waterT+1);if(st.turns===st.n*5*st.nt+1)setTimeout(()=>cmt(fw?'sd':'sdM')||toast(UI_T.toast.sdArm(TH.liqC,fw,fm)),1300);if(fm)armageddon();}
   {const w0=st.worm,cx={n:w0.name,t:TEAMS[st.team].label,h:Math.round(w0.hp)},ft=st.firstTurn;
    setTimeout(()=>{if(st.mode!=="play"||st.worm!==w0)return;
-    if(ft)cmt("start",cx);else if(st.dry>=3){st.dry=0;cmt("boring",cx);}else if(w0.hp<=25)cmt("lowhp",cx);else if(st.wlen>6.5&&rnd()<.6)cmt("wind",cx);else cmt(st.cpuTurn?"cpu":"turn",cx);},1100);}
+    const sk=ft?'':cmtScore();
+    if(ft)cmt("start",cx);else if(sk)cmt(sk,cx);else if(st.dry>=3){st.dry=0;cmt("boring",cx);}else if(w0.hp<=25)cmt("lowhp",cx);else if(st.wlen>6.5&&rnd()<.6)cmt("wind",cx);else cmt(st.cpuTurn?"cpu":"turn",cx);},1100);}
   {const am=st.ammo&&st.ammo[st.team],cw=WEAPONS[st.wp];if(am&&cw.id in am&&am[cw.id]<=0)st.wp=0;if(lockedW(cw))st.wp=0;}toast(st.firstTurn?st.mapName:UI_T.toast.turn(w.name));st.firstTurn=false;maybeCrate();
   {const inp=TEAMS[st.team].input;if(/^\d$/.test(inp)&&!padList()[+inp])setTimeout(()=>toast(UI_T.toast.padMiss(+inp+1)),1400);}
   if(st.cpuTurn)planAI();
@@ -3305,7 +3325,7 @@ function turnSummary(){
   if(!a.length)return;const e=$('sumry');e.textContent='Zug-Bilanz: '+a.join(' · ');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');
 }
 function endTurn(){wMenuClose();turnSummary();
-  if(st.mode==="play"&&st.worm){st.dry=st.dmgTurn?0:(st.dry||0)+1;if(st.phase==="aim"&&!st.cpuTurn&&st.worm.alive)cmt(st.t<=0?"sleep":"skip",{n:st.worm.name});}
+  if(st.mode==="play"&&st.worm){st.dry=st.dmgTurn?0:(st.dry||0)+1;{const M=st.cmM||(st.cmM={kb:{},own:{},str:{},wet:0});M.str[st.team]=st.kE?(M.str[st.team]||0)+1:0;}if(st.phase==="aim"&&!st.cpuTurn&&st.worm.alive)cmt(st.t<=0?"sleep":"skip",{n:st.worm.name});}
   const alive=ACT().map((t,i)=>i).filter(i=>aliveOf(i).length>0);
   if(alive.length<=1){endGame(alive.length?alive[0]:-1);return;}
   st.wpT[st.team]=st.wp;
@@ -3347,7 +3367,7 @@ function startGame(same){
   const ts=+document.querySelector('.chips[data-k=theme] .on').dataset.v;THEME=rep?rep.theme:(ts>=0?ts:(Math.random()*4)|0);st.setup={rs,theme:THEME,nt:st.nt,n:st.n};rndSrc=mulberry32(rs);applyTheme();
   const mi=THEME?2+THEME:[0,0,1,2][(rnd()*4)|0],rn=THEME===0&&rnd()<.3;setMood(mi);stars.visible=mi===2;rain.visible=rn;gameRain=rn;rainA=rn?1:0;mistA=0;wxs.k=0;wxs.t=THEME?1e9:30+Math.random()*30;if(rn){scene.fog.near=35;scene.fog.far=190;sun.intensity*=.55;}else{scene.fog.near=TH.fogN;scene.fog.far=TH.fogF;}WATER=2.2;st.waterT=2.2;genTerrain(rs%1000000);st.mapName=THEME?TH.name+' · '+st.mapName:st.mapName+' · '+['Tag','Abendrot','Nacht'][mi]+(rn?' · Regen':'');
   placeWorms();placeSock();placeCrabs();RB.t=0;RB.pk=0;clearMets();clearBlood();clearChunks();
-  st.fb=0;st.dry=0;st.ammo=Array.from({length:st.nt},()=>({hol:1,dyn:2,air:1,pun:3,ban:2,min:2,she:1,sni:3,tel:1,bor:3,bho:1}));clearExtras();clearFoot();spawnProps();rndSrc=Math.random;st.wpT=new Array(st.nt).fill(0);st.turns=0;st.firstTurn=true;st.mode='play';st.team=0;st.wi=new Array(st.nt).fill(-1);st.hitT=0;shake=0;
+  st.fb=0;st.dry=0;st.cmM=null;st.nearM='';st.ammo=Array.from({length:st.nt},()=>({hol:1,dyn:2,air:1,pun:3,ban:2,min:2,she:1,sni:3,tel:1,bor:3,bho:1}));clearExtras();clearFoot();spawnProps();rndSrc=Math.random;st.wpT=new Array(st.nt).fill(0);st.turns=0;st.firstTurn=true;st.mode='play';st.team=0;st.wi=new Array(st.nt).fill(-1);st.hitT=0;shake=0;
   $('menu').hidden=true;$('end').hidden=true;
   $('tbar').hidden=false;$('turn').hidden=false;$('wind').hidden=false;$('cmp').hidden=false;$('tmBtn').hidden=false;$('pdial').hidden=false;$('bottom').hidden=false;$('inv').hidden=st.spec;$('touch').hidden=st.spec;
   startTurn();if(st.spec)setTimeout(()=>{if(st.mode==='play')toast(UI_T.toast.spectate);},1500);
@@ -3607,8 +3627,12 @@ $('tFire').addEventListener('pointercancel',release);
   $('tcards').innerHTML=TEAMS.map((t,i)=>`<section class="tcard" id="tc${i}" style="--tc:${t.color}"${i>1?' hidden':''}><canvas class="pv" id="pv${i}" width="240" height="240" aria-hidden="true"></canvas><input class="tn" id="tn${i}" maxlength="12" placeholder="${t.def}" aria-label="Name Team ${i+1}"><button type="button" class="tcol" id="tk${i}" title="Teamfarbe" aria-label="Teamfarbe Team ${i+1}"></button>${sel('sp'+i,'Figur',SP,'worm')}${sel('ht'+i,'Mütze',HT,'none')}${sel('in'+i,'Steuerung',IN,'auto')}<button type="button" class="dice" id="dc${i}" title="Name, Figur und Mütze würfeln" aria-label="Name, Figur und Mütze würfeln">🎲</button></section>`).join('');
   TEAMS.forEach((t,i)=>$('dc'+i).addEventListener('click',()=>{teamName(i);for(const k of['sp','ht']){const s=$(k+i),o=s.options;s.value=o[(rnd()*o.length)|0].value;s.dispatchEvent(new Event('change'));}}));
   const colUI=i=>{const t=TEAMS[i];$('tc'+i).style.setProperty('--tc',t.color);$('tn'+i).placeholder=t.def;$('sp'+i).dispatchEvent(new Event('change'));};
-  TEAMS.forEach((t,i)=>$('tk'+i).addEventListener('click',()=>{setTeamCol(t,t.ci+1);colUI(i);saveSetup();}));
-  const sync=()=>{const n=+document.querySelector('.chips[data-k=nt] .on').dataset.v;let cpu=false;TEAMS.forEach((t,i)=>{$('tc'+i).hidden=i>=n;if(i<n&&$('in'+i).value==='cpu')cpu=true;});};
+  /* Farben: keine doppelten unter den aktiven Teams (belegte werden übersprungen) */
+  const ntNow=()=>+document.querySelector('.chips[data-k=nt] .on').dataset.v;
+  const colUsed=(i,ci,n)=>TEAMS.some((u,j)=>j!==i&&j<n&&u.ci===ci);
+  TEAMS.forEach((t,i)=>$('tk'+i).addEventListener('click',()=>{const n=ntNow(),L=TEAM_DEF.length;let ci=t.ci;for(let k=0;k<L;k++){ci=(ci+1)%L;if(!colUsed(i,ci,n))break;}setTeamCol(t,ci);colUI(i);saveSetup();}));
+  const fixCols=n=>{let ch=false;for(let i=1;i<n;i++){const t=TEAMS[i];if(TEAMS.some((u,j)=>j<i&&u.ci===t.ci)){for(let ci=0;ci<TEAM_DEF.length;ci++)if(!colUsed(i,ci,n)){setTeamCol(t,ci);colUI(i);ch=true;break;}}}return ch;};
+  const sync=()=>{const n=ntNow();let cpu=false;TEAMS.forEach((t,i)=>{$('tc'+i).hidden=i>=n;if(i<n&&$('in'+i).value==='cpu')cpu=true;});if(fixCols(n))saveSetup();};
   document.querySelector('.chips[data-k=nt]').addEventListener('click',sync);
   TEAMS.forEach((t,i)=>$('in'+i).addEventListener('change',sync));
   loadSetup();TEAMS.forEach((t,i)=>colUI(i));sync();
@@ -4059,7 +4083,7 @@ function frame(now){
       }
       const still=!st.drill&&projs.length===0&&holes.length===0&&mets.length===0&&!st.met&&!props.some(b=>b.fuse>0)&&worms.every(o=>!o.alive||o.onGround);
       st.wait=still?st.wait+dt:0;
-      if(st.wait>((st.kE||st.kS)?3.4:st.dmgTurn?2.0:1.4)){if(!st.mc){st.mc=1;if(!st.dmgTurn&&w.alive&&!['tel','min','bor'].includes(WEAPONS[st.wp].id)){say(w,'miss','#ffb86b');cmt('miss');}}if(!st.retreated&&!st.cpuTurn&&w.alive&&!st.fused){st.retreated=true;st.noFire=true;st.phase='aim';st.t=5;st.wait=0;toast(UI_T.toast.retreat(st.dmgTurn));}else endTurn();}
+      if(st.wait>((st.kE||st.kS)?3.4:st.dmgTurn?2.0:1.4)){if(!st.mc){st.mc=1;if(!st.dmgTurn&&w.alive&&!['tel','min','bor'].includes(WEAPONS[st.wp].id)){say(w,'miss','#ffb86b');if(st.nearM)cmt('near',{n:st.nearM});else cmt('miss');}}if(!st.retreated&&!st.cpuTurn&&w.alive&&!st.fused){st.retreated=true;st.noFire=true;st.phase='aim';st.t=5;st.wait=0;toast(UI_T.toast.retreat(st.dmgTurn));}else endTurn();}
     }
     if(st.mode==='play')updateHud();
   }
@@ -4276,6 +4300,19 @@ UI_T.cm={
  cpu:['Der Computer rechnet. Das wird gefährlich!','Achtung, der Computer zielt!','{n} hat einen Plan. Vermutlich.','Jetzt zeigt der Computer, was er kann!'],
  wind:['Ordentlich Wind heute! Gut zielen!','Achtung, starker Wind!','Bei dem Wind fliegt alles weit!','Der Wind pfeift ganz schön!'],
  lowhp:['{n} hat nur noch {h} Lebenspunkte!','{n} ist angeschlagen! Bloß nichts riskieren!','{n} hält kaum noch durch!','Nur noch {h} Punkte! Vorsicht, {n}!'],
+ /* Gedächtnis / Running Gags */
+ revenge:['Rache ist süß! {a} erwischt ausgerechnet {n}!','{n} hatte vorhin einen Kumpel von {a} erledigt. Jetzt kam die Quittung!','Die Rache folgt auf dem Fuß!','Das war die Retourkutsche!','{a} vergisst nichts!'],
+ streak:['Schon wieder ein Abschuss! Die sind nicht zu stoppen!','Abschuss-Serie! Das Team läuft heiß!','Und noch einer! Die räumen gerade richtig ab!','Zug für Zug ein Abschuss! Wer hält die noch auf?'],
+ own2:['{a} schon wieder! Das ist das zweite Eigentor!','Schon wieder ein Eigentor! Das wird langsam zur Gewohnheit!','Nicht schon wieder! Wieder das eigene Team!','Wer braucht schon Gegner bei solchen Freunden?'],
+ water2:['Schon wieder einer im Pool!','Der Pool wird langsam voll!','Noch ein Badegast!','Heute ist wohl Badetag!','Und wieder: Platsch!'],
+ waterA:['{a} schubst schon wieder jemanden in den Pool!','{a} ist heute der Bademeister!','Schon wieder {a}! Der Pool ist wohl der Lieblingsplatz!','{a} hat das Schubsen perfektioniert!'],
+ /* Knapp vorbei (Einschlag nah an einem Gegner, aber kein Schaden) */
+ near:['Haarscharf an {n} vorbei!','Uiii, ganz knapp! {n} hatte Glück!','Das war knapp! {n} kann aufatmen!','Nur ein paar Zentimeter, und {n} wäre weg gewesen!','Glück gehabt, {n}!'],
+ /* Spielstand (bei Zugbeginn, jeder Zustand einmal) */
+ duel:['Nur noch zwei Teams! Jetzt wird es ein Duell!','Zwei Teams sind noch übrig! Wer holt sich den Sieg?','Das große Duell beginnt!'],
+ solo1:['Eins gegen eins! Das große Finale!','Nur noch zwei Figuren! Der nächste Treffer entscheidet!','Duell der letzten zwei! Jetzt zählt jeder Schuss!'],
+ tie:['Gleichstand! Alles ist wieder offen!','Gleich viele Figuren auf jeder Seite! Spannend!','Ausgeglichen! Das kann noch jeder gewinnen!'],
+ lead:['Da liegt jemand klar in Führung!','Ein Team zieht davon! Holt die noch einer ein?','Eine deutliche Führung! Jetzt braucht es eine Aufholjagd!'],
  hurry:['Die Zeit läuft, {n}!','Tick tack, {n}!','Schnell, schnell!','Noch fünf Sekunden!','Heute noch, {n}?'],
  sleep:['Eingeschlafen, {n}?','Zeit vorbei! {n} hat gepennt!','Hallo? Jemand zu Hause?','{n} hat nur zugeschaut!'],
  skip:['{n} setzt aus! Feigling!','Zug ausgesetzt! Taktik oder Angst?','{n} geht lieber ans Buffet!'],
