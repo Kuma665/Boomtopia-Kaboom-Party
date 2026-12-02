@@ -382,7 +382,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-02s-r187</div>
+    <div id="ver">v2026-12-02t-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -1648,6 +1648,7 @@ const G=30,GBM=10,GBZ=16;
 const PH_BZ={g:GBZ,w:.5,d:.05},PH_BM={g:GBM,w:0,d:0},PH_GR={g:24,w:.4,d:.06},PH_0={g:G,w:0,d:0},_pn=new V3();
 function pph(k){return k==='baz'?PH_BZ:k==='bom'?PH_BM:(k==='gre'||k==='hol'||k==='ban'||k==='bho')?PH_GR:PH_0;}
 function projStep(v,k,h,wk){const f=pph(k);v.y-=f.g*h;if(f.w){v.x+=st.wind.x*f.w*wk*h;v.z+=st.wind.z*f.w*wk*h;}if(f.d)v.multiplyScalar(1-f.d*h);}
+function pwSpd(W,p){return lerp(W.v0,W.v1,Math.sqrt(Math.max(0,p)));} /* Kraft -> Tempo: Wurzel, damit die Reichweite etwa gleichmaessig mit der Kraft waechst */
 const WEAPONS=[
   {id:'baz',name:'Bazooka',key:'1',r:4.2,dmg:48,v0:14,v1:62},
   {id:'gre',name:'Granate',key:'2',r:4.6,dmg:52,v0:2,v1:42},
@@ -2294,7 +2295,7 @@ function fire(){
     S3(W.id==='baz'?'rocket':['gre','hol','dyn','ban','bho'].includes(W.id)?'throw':'shot',mz,55);shake=Math.max(shake,(W.id==='baz'?.3:.15)+st.power*.3);rumble(90,.3+st.power*.4);if(W.id==='baz')muzzleFx(mz,dir,'baz');
     if(W.id==='hol'&&st.cpuTurn)S_('disco');
     if(W.id==='dyn')spawnProj('dyn',w.pos.clone().add(new V3(0,.4,0)).addScaledVector(dir,.8),new V3(),w);
-    else spawnProj(W.id,mz,dir.multiplyScalar(lerp(W.v0,W.v1,st.power)),w);
+    else spawnProj(W.id,mz,dir.multiplyScalar(pwSpd(W,st.power)),w);
   }
   st.phase='fire';st.wait=0;st.charging=false;st.power=0;st.fused=['gre','hol','dyn','ban','bho'].includes(W.id);if(st.fused&&!st.cpuTurn)toast(UI_T.toast.run);
 }
@@ -2837,7 +2838,7 @@ function updateComfort(dt){
   if(live&&!st.cpuTurn&&!st.noFire&&CHW.includes(W.id)&&AL>=1&&(st.charging||preOn())){
     /* Vorschau immer an: beim Laden mit aktueller Kraft, sonst mit der Vorwahl-Kraft (blasser) */
     const pw0=st.charging?st.power:prePow();
-    const dir=aimDir(st.ay,st.pitch),p=muzzleOf(st.worm,dir),v=dir.multiplyScalar(lerp(W.v0,W.v1,pw0)),lim=AL===2?trail.length:16;let n=0,hit=false;
+    const dir=aimDir(st.ay,st.pitch),p=muzzleOf(st.worm,dir),v=dir.multiplyScalar(pwSpd(W,pw0)),lim=AL===2?trail.length:16;let n=0,hit=false;
     const below=q=>q.y<hAt(q.x,q.z)||(q.y<WATER&&hAt(q.x,q.z)<WATER);
     for(let s=0;s<320;s++){
       projStep(v,W.id,.05,1);
@@ -3398,7 +3399,7 @@ function startGame(same){
 /* ---------- Computergegner ---------- */
 function simShot(w,yaw,pitch,power,wk){
   wk=wk===undefined?1:wk;
-  const W=WEAPONS[0],dir=aimDir(yaw,pitch),pos=muzzleOf(w,dir),vel=dir.multiplyScalar(lerp(W.v0,W.v1,power)),h=1/60;
+  const W=WEAPONS[0],dir=aimDir(yaw,pitch),pos=muzzleOf(w,dir),vel=dir.multiplyScalar(pwSpd(W,power)),h=1/60;
   for(let i=0;i<600;i++){
     projStep(vel,'baz',h,wk);
     const pv=pos.clone();
@@ -3420,7 +3421,7 @@ function setPre(v){const W=WEAPONS[st.wp];(st.lp=st.lp||{})[st.team+W.id]=Math.m
 function nudgePre(d){const W=WEAPONS[st.wp];if(aimLv()<1||!(W.v1>W.v0)||st.charging)return;setPre(prePow()+d);toast(UI_T.toast.power(Math.round(prePow()*100)));}
 function simArc(w,yaw,pitch,power,idx,wk){
   wk=wk===undefined?1:wk;
-  const W=WEAPONS[idx],bz=W.id==='baz',dir=aimDir(yaw,pitch),pos=muzzleOf(w,dir),vel=dir.multiplyScalar(lerp(W.v0,W.v1,power)),h=1/50;
+  const W=WEAPONS[idx],bz=W.id==='baz',dir=aimDir(yaw,pitch),pos=muzzleOf(w,dir),vel=dir.multiplyScalar(pwSpd(W,power)),h=1/50;
   for(let i=0;i<500;i++){
     projStep(vel,W.id,h,wk);pos.addScaledVector(vel,h);
     const gh=hAt(pos.x,pos.z);if(pos.y<gh||(pos.y<WATER&&gh<WATER))return pos;
