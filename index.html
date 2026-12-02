@@ -4153,7 +4153,7 @@ function frame(now){
 })();
 /* ---------- Echtes Bloom (EffectComposer + UnrealBloomPass), nur bei Grafik "Hoch"; fällt still auf normales Rendern zurück ---------- */
 (function(){
-  return;/* 24.11.2026: Bloom-Composer aus â in Grafik "Hoch" wurde die Szene (Schnee, Titel) weiÃ Ã¼berstrahlt, mit normalem Rendern (wie "Mittel") nicht; Ursache offen */
+  return;/* 24.11.2026: Bloom-Composer aus – in Grafik "Hoch" wurde die Szene (Schnee, Titel) weiß überstrahlt, mit normalem Rendern (wie "Mittel") nicht; Ursache offen */
   const B='https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/';
   Promise.all([import(B+'EffectComposer.js'),import(B+'RenderPass.js'),import(B+'UnrealBloomPass.js')]).then(([E,R,U])=>{try{
     const w=wrap.clientWidth||1,h=wrap.clientHeight||1,pr=renderer.getPixelRatio();let rt;
