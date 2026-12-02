@@ -382,13 +382,13 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-02e-r187</div>
+    <div id="ver">v2026-12-02f-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
 <button id="fsBtn" type="button" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="muteBtn" type="button" aria-label="Ton an/aus">🔊</button><div id="padhint" hidden></div><div id="rot"><div class="ri">📱</div><div data-t="rotate">Bitte das Handy quer halten</div></div>
   <div id="pause" class="overlay" hidden><div class="card"><h1 data-t="pause">Pause</h1><div class="btns"><button id="pResume" data-t="resume">Weiter</button><button id="pRestart" class="alt" data-t="restart">Neustart</button><button id="pSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="pMenu" class="alt" data-t="toMenu">Zurück zum Menü</button></div></div></div>
-  <div id="settings" class="overlay" hidden><div class="card"><h1 data-t="settings">Einstellungen</h1><div class="optgrid"><div class="opt"><span>Musik</span><input type="range" class="vol" data-k="m" min="0" max="100" value="100" aria-label="Musik-Lautstärke"></div><div class="opt"><span>Soundeffekte</span><input type="range" class="vol" data-k="s" min="0" max="100" value="100" aria-label="Soundeffekte-Lautstärke"></div><div class="opt"><span>Meteoritenregen</span><div class="chips" data-k="meteor"><button type="button" data-v="1">An</button><button type="button" data-v="0" class="on">Aus</button></div></div><div class="opt"><span data-t="ttOpt">Zugzeit</span><div class="chips" data-k="tt"><button type="button" data-v="20">20 s</button><button type="button" data-v="30">30 s</button><button type="button" data-v="45" class="on">45 s</button><button type="button" data-v="60">60 s</button><button type="button" data-v="90">90 s</button><button type="button" data-v="120">120 s</button><button type="button" data-v="0">&infin;</button></div></div><div class="opt"><span data-t="sdOpt">Party-Finale</span><div class="chips" data-k="sd"><button type="button" data-v="1" class="on">Beides</button><button type="button" data-v="w">Wasser</button><button type="button" data-v="m">Meteore</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Starke Items erst später</span><div class="chips" data-k="late"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Kommentator</span><div class="chips" data-k="cmt"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Kommentator-Stimme</span><div class="chips" data-k="cmtv"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Comic-Look</span><div class="chips" data-k="comic"><button type="button" data-v="1">An</button><button type="button" data-v="0" class="on">Aus</button></div></div><div class="opt"><span>Stick-Empfindlichkeit: <b id="vss">100%</b></span><input type="range" class="sens" data-k="ss" min="25" max="200" step="5" value="100" aria-label="Stick-Empfindlichkeit"></div><div class="opt"><span>Maus-Empfindlichkeit: <b id="vms">100%</b></span><input type="range" class="sens" data-k="ms" min="25" max="200" step="5" value="100" aria-label="Maus-Empfindlichkeit"></div><div class="opt"><span>Y-Achse invertieren</span><div class="chips" data-k="invy"><button type="button" data-v="0" class="on">Aus</button><button type="button" data-v="1">An</button></div></div><div class="opt"><span>Grafik</span><div class="chips" data-k="gfx"><button type="button" data-v="0">Auto</button><button type="button" data-v="1" class="on">Hoch</button><button type="button" data-v="2">Mittel</button><button type="button" data-v="3">Niedrig</button></div></div><div class="opt"><span>Vibration</span><div class="chips" data-k="vib"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Fallschaden beendet den Zug</span><div class="chips" data-k="fall"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Zielhilfe</span><div class="chips" data-k="aim"><button type="button" data-v="0" class="on">Aus</button><button type="button" data-v="2">Ein</button></div></div><div class="opt"><span>Flugbahn vor dem Laden</span><div class="chips" data-k="pre"><button type="button" data-v="1" class="on">Aus</button><button type="button" data-v="2">An</button></div></div><div class="opt"><span>Blut &amp; Verkohlung</span><div class="chips" data-k="gore"><button type="button" data-v="0">Aus</button><button type="button" data-v="1" class="on">Wenig</button><button type="button" data-v="2">Brutal</button></div></div></div><div class="btns"><button id="sBack" type="button">Zurück</button></div></div></div>
+  <div id="settings" class="overlay" hidden><div class="card"><h1 data-t="settings">Einstellungen</h1><div class="optgrid"><div class="opt"><span>Musik</span><input type="range" class="vol" data-k="m" min="0" max="100" value="100" aria-label="Musik-Lautstärke"></div><div class="opt"><span>Soundeffekte</span><input type="range" class="vol" data-k="s" min="0" max="100" value="100" aria-label="Soundeffekte-Lautstärke"></div><div class="opt"><span>Meteoritenregen</span><div class="chips" data-k="meteor"><button type="button" data-v="1">An</button><button type="button" data-v="0" class="on">Aus</button></div></div><div class="opt"><span data-t="ttOpt">Zugzeit</span><div class="chips" data-k="tt"><button type="button" data-v="20">20 s</button><button type="button" data-v="30">30 s</button><button type="button" data-v="45" class="on">45 s</button><button type="button" data-v="60">60 s</button><button type="button" data-v="90">90 s</button><button type="button" data-v="120">120 s</button><button type="button" data-v="0">&infin;</button></div></div><div class="opt"><span data-t="sdOpt">Party-Finale</span><div class="chips" data-k="sd"><button type="button" data-v="1" class="on">Beides</button><button type="button" data-v="w">Wasser</button><button type="button" data-v="m">Meteore</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Starke Items erst später</span><div class="chips" data-k="late"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Kommentator</span><div class="chips" data-k="cmt"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span data-t="cmtVoice">Kommentator-Stimme</span><div class="chips" data-k="cmtv"><button type="button" data-v="0" data-t="vOff">Aus</button><button type="button" data-v="1" class="on" data-t="vRep">Reporter</button><button type="button" data-v="2" data-t="vDj">DJ</button><button type="button" data-v="3" data-t="vSqk">Piepsi</button><button type="button" data-v="4" data-t="vBot">Roboter</button></div></div><div class="opt"><span>Comic-Look</span><div class="chips" data-k="comic"><button type="button" data-v="1">An</button><button type="button" data-v="0" class="on">Aus</button></div></div><div class="opt"><span>Stick-Empfindlichkeit: <b id="vss">100%</b></span><input type="range" class="sens" data-k="ss" min="25" max="200" step="5" value="100" aria-label="Stick-Empfindlichkeit"></div><div class="opt"><span>Maus-Empfindlichkeit: <b id="vms">100%</b></span><input type="range" class="sens" data-k="ms" min="25" max="200" step="5" value="100" aria-label="Maus-Empfindlichkeit"></div><div class="opt"><span>Y-Achse invertieren</span><div class="chips" data-k="invy"><button type="button" data-v="0" class="on">Aus</button><button type="button" data-v="1">An</button></div></div><div class="opt"><span>Grafik</span><div class="chips" data-k="gfx"><button type="button" data-v="0">Auto</button><button type="button" data-v="1" class="on">Hoch</button><button type="button" data-v="2">Mittel</button><button type="button" data-v="3">Niedrig</button></div></div><div class="opt"><span>Vibration</span><div class="chips" data-k="vib"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Fallschaden beendet den Zug</span><div class="chips" data-k="fall"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Zielhilfe</span><div class="chips" data-k="aim"><button type="button" data-v="0" class="on">Aus</button><button type="button" data-v="2">Ein</button></div></div><div class="opt"><span>Flugbahn vor dem Laden</span><div class="chips" data-k="pre"><button type="button" data-v="1" class="on">Aus</button><button type="button" data-v="2">An</button></div></div><div class="opt"><span>Blut &amp; Verkohlung</span><div class="chips" data-k="gore"><button type="button" data-v="0">Aus</button><button type="button" data-v="1" class="on">Wenig</button><button type="button" data-v="2">Brutal</button></div></div></div><div class="btns"><button id="sBack" type="button">Zurück</button></div></div></div>
   <div id="end" class="overlay" hidden>
     <div class="card">
       <h1 id="endTitle"></h1>
@@ -1655,31 +1655,31 @@ const keys={};
 let bnT=0;
 function teamBanner(t){const b=$('banner');b.textContent=UI_T.turnOf(t.label);b.style.setProperty('--bc',t.color+'dd');b.classList.remove('show');void b.offsetWidth;b.classList.add('show');clearTimeout(bnT);bnT=setTimeout(()=>b.classList.remove('show'),1800);}
 /* ---------- Kommentator: Sprüche + Stimme (Browser-Sprachausgabe) ---------- */
-const CM={
- kill:['Und tschüss, die Party ist für dich vorbei!','Raus aus der Party!','Abschuss! Sauber gemacht!','Der war schon angezählt!','Ab nach Hause!'],
- own:['Eigentor! Autsch!','Das war wohl nicht der Plan!','Selbst ist die Figur!','Party-Panne! Freundliches Feuer!'],
- water:['Ab in den Pool!','Arschbombe, und weg!','Platsch! Poolparty für einen!','Schwimmen kann der nicht!'],
- multi:['Mehrfachtreffer! Die Party kocht!','Zwei auf einen Streich!','Was für ein Wurf!'],
- big:['KABOOM! Was für ein Brummer!','Autsch, das saß!','Das hat gerummst!'],
- sd:['Das Wasser steigt! Das Party-Finale beginnt!','Party-Finale! Jetzt gibt es kein Zurück!'],
- sdM:['Meteoritenalarm! Das Party-Finale beginnt!','Party-Finale! Jetzt regnet es Meteoriten!'],
- win:['Die Party hat einen Sieger!','Ein verdienter Sieg!','Was für ein Finale!'],
- draw:['Unentschieden! Die Party ist leer!','Alle raus! Das gibt es selten!']
-};
+/* Sprüche stehen in UI_T.cm, Stimm-Typen in CMV (Einstellung „Kommentator-Stimme“, chips data-k=cmtv: 0 = aus) */
+const CMV={1:{rate:1.12,pitch:.75,g:'m'},2:{rate:1.45,pitch:1.05,g:'m'},3:{rate:1.2,pitch:1.85,g:'f'},4:{rate:.8,pitch:.1,g:'m'}};
+function cmtVoice(){const b=document.querySelector('.chips[data-k=cmtv] .on');return b?b.dataset.v:'1';}
+const cmtVC={};
+function cmtSpeak(line,v){
+  try{const ss=window.speechSynthesis,P=CMV[v];if(!ss||!P||VOL.s<=0||muted)return;ss.cancel();
+    const u=new SpeechSynthesisUtterance(line);u.lang='de-DE';u.rate=P.rate;u.pitch=P.pitch;u.volume=Math.min(1,VOL.s);
+    if(!cmtVC[P.g]){const vs=ss.getVoices().filter(x=>/^de/i.test(x.lang));
+      if(vs.length){const re=P.g==='f'?/female|frau|hedda|katja|anna|petra|marlene|vicki|seraphina|amala/i:/(^|[^e])male|stefan|conrad|killian|markus|hans|florian|yannick/i;cmtVC[P.g]=vs.find(x=>re.test(x.name))||(P.g==='f'&&vs[1])||vs[0];}}
+    if(cmtVC[P.g])u.voice=cmtVC[P.g];ss.speak(u);}catch(e){}
+}
 const cmtEl=document.createElement('div');cmtEl.id='cmt';$('game').appendChild(cmtEl);
 {const c=document.createElement('style');c.textContent='#cmt{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);max-width:80vw;padding:6px 18px;border-radius:999px;font:400 clamp(14px,2.4vw,20px) var(--display);color:#fff;background:rgba(10,20,30,.78);border:2px solid #ffc21a;text-shadow:0 2px 0 #0b2f42;opacity:0;pointer-events:none;white-space:nowrap;z-index:6}#cmt.show{animation:cmtA 3.2s ease both}@keyframes cmtA{0%{opacity:0;transform:translate(-50%,10px)}10%{opacity:1;transform:translate(-50%,0)}85%{opacity:1}100%{opacity:0}}@media (prefers-reduced-motion:reduce){#cmt.show{animation:none;opacity:1}}';document.head.appendChild(c);}
-let cmtT=0,cmtV=null;
+let cmtT=0;
 function cmt(k){
   if(!chipOn('cmt'))return;
   const now=Date.now(),prio=k==='win'||k==='draw'||k==='sd'||k==='sdM';
   if(!prio&&now-cmtT<4500)return;cmtT=now;
-  const L=CM[k];if(!L)return;const line=L[(rnd()*L.length)|0];
+  const L=UI_T.cm[k];if(!L)return;
+  /* nicht zweimal hintereinander denselben Spruch */
+  let i=(rnd()*L.length)|0;if(L.length>1&&cmtLast[k]===i)i=(i+1)%L.length;cmtLast[k]=i;const line=L[i];
   cmtEl.textContent='🎙️ '+line;cmtEl.classList.remove('show');void cmtEl.offsetWidth;cmtEl.classList.add('show');
-  try{const ss=window.speechSynthesis;if(!ss||VOL.s<=0||muted||!chipOn('cmtv'))return;ss.cancel();
-    const u=new SpeechSynthesisUtterance(line);u.lang='de-DE';u.rate=1.12;u.pitch=.75;u.volume=Math.min(1,VOL.s);
-    if(!cmtV){const vs=ss.getVoices().filter(v=>/^de/i.test(v.lang));cmtV=vs.find(v=>/male|stefan|conrad|killian|markus/i.test(v.name))||vs[0]||null;}
-    if(cmtV)u.voice=cmtV;ss.speak(u);}catch(e){}
+  cmtSpeak(line,cmtVoice());
 }
+const cmtLast={};
 function toast(t,html){const e=$('toast');if(html)e.innerHTML=t;else e.textContent=t;e.classList.remove('show');void e.offsetWidth;e.classList.add('show');}
 function aimDir(yaw,pitch,out){const c=Math.cos(pitch);return (out||new V3()).set(-Math.sin(yaw)*c,Math.sin(pitch),-Math.cos(yaw)*c);}
 function muzzleOf(w,dir){const m=w.pos.clone().add(new V3(0,1.05,0)).addScaledVector(dir,1.3);m.y=Math.max(m.y,hAt(m.x,m.z)+.35);return m;}
@@ -1704,7 +1704,7 @@ function kill(w,water){
   /* Kill-Cam + Kommentator */
   if(st.mode==='play'){st.kc={pos:w.pos.clone(),t:0,o:!!(water||(st.kE||0)>=2)};if(st.kc.o)st.slo=Math.max(st.slo||0,1.8);const at=st.worm,own=!at||w.team===at.team,
     ln=water?(own?'Selbst versenkt!':'Im Wasser versenkt!'):own?'Eigentor!':(st.kE||0)>=3?'Dreifach-Kill!':(st.kE||0)===2?'Doppel-Kill!':'Abschuss!';
-    setTimeout(()=>{if(st.mode==='play'){toast(ln);cmt(water?'water':own?'own':'kill');}},350);}
+    setTimeout(()=>{if(st.mode==='play'){toast(ln);const nl=worms.filter(o=>o.alive&&o.team===w.team).length;cmt(water?'water':own?'own':nl===0?'out':nl===1?'last':'kill');}},350);}
   w.alive=false;w.hp=0;w.g.visible=false;hudDirty=true;if(!worms.some(o=>o.alive&&o.team===w.team))st.slo=2.4;spawnGhost(w.pos,w.team.hex);if(!water&&hAt(w.pos.x,w.pos.z)>WATER+.4)graveQ.push(w);
   if(water){splash(w.pos);floatText(TH.plop,new V3(w.pos.x,WATER+2,w.pos.z),'#ffffff');}
   else{boom(w.pos.clone().add(new V3(0,.8,0)),1.6);S3('boom',w.pos,70);floatText('KO',w.pos.clone().add(new V3(0,2.4,0)),'#ffffff');}
@@ -1837,7 +1837,7 @@ function hurt(w,dmg,dir,f){if(w===st.worm&&dmg>=3)rumble(120,Math.min(.9,.25+dmg
   if(dir){w.kb=true;w.vel.addScaledVector(dir,14*f+3);w.vel.y+=6*f+2;w.onGround=false;}
   bloodFx(w,dmg,dir);charAdd(w,dmg);updateInjury(w);{const at=st.worm;if(at&&w.team!==at.team&&!st.cpuTurn&&st.mode==='play')hitMark(w.hp<=0);}
   drawLabel(w);hudDirty=true;
-  if(w.hp>0&&dmg>=40)cmt('big');if(w.hp>0&&dmg>=8)say(w,'hit','#ff9a8a');
+  if(w.hp>0&&dmg>=40)cmt('big');else if(w.hp>0&&w.hp<=5&&dmg>=8)cmt('close');if(w.hp>0&&dmg>=8)say(w,'hit','#ff9a8a');
   {const at=st.worm;if(w.hp>0&&dmg>=15&&at&&at!==w&&at.alive&&at.team!==w.team&&!st.metHit)setTimeout(()=>{if(st.mode==='play')say(at,'win','#9dff9d');},650);}
   if(w.hp<=0)kill(w,false);
 }
@@ -3074,7 +3074,7 @@ function updateExtras(dt){
     if(c.pos.y<WATER){gameGroup.remove(c.m);crates.splice(i,1);continue;}
     for(const w of worms){
       if(!w.alive||Math.hypot(w.pos.x-c.pos.x,w.pos.z-c.pos.z)>1.6||Math.abs(w.pos.y+.6-c.pos.y)>2)continue;
-      if(c.hp){w.hp=Math.min(100,w.hp+30);updateInjury(w);floatText('+30',w.pos.clone().add(new V3(0,2,0)),'#7dff8a');}
+      if(rnd()<.6)cmt(c.hp?'heal':'crate');if(c.hp){w.hp=Math.min(100,w.hp+30);updateInjury(w);floatText('+30',w.pos.clone().add(new V3(0,2,0)),'#7dff8a');}
       else{
         const ids=['hol','dyn','air','ban','min','pun','she','sni','tel','bor','bho'],id=ids[(rnd()*ids.length)|0],am=st.ammo[TEAMS.indexOf(w.team)];
         if(am){am[id]=(am[id]||0)+1;}floatText('+1 '+WEAPONS.find(x=>x.id===id).name,w.pos.clone().add(new V3(0,2,0)),'#ffe08a');
@@ -3630,7 +3630,7 @@ document.querySelectorAll('input.sens').forEach(el=>{const k=el.dataset.k,lab=$(
     rs.addEventListener('click',()=>{defs.forEach(([k,lb,mn,mx,stp,df])=>{const i=grid.querySelector('input[data-k='+k+']');i.value=df;i.dispatchEvent(new Event('input'));});});
     grid.appendChild(rs);det.appendChild(grid);og.parentNode.insertBefore(det,og.nextSibling);}}
 [['gfx','bbgfx'],['fall','bbfall'],['aim','bbaim'],['pre','bbpre'],['meteor','bbmeteor'],['sd','bbsd'],['tt','bbtt'],['late','bblate'],['gore','bbgore'],['cmt','bbcmt'],['cmtv','bbcmtv'],['vib','bbvib']].forEach(([k,sk])=>{const ch=document.querySelector('.chips[data-k='+k+']');if(!ch)return;const v0=k==="aim"||k==="gfx"||k==="meteor"?"0":k==='tt'?'45':'1';let v=v0;try{v=localStorage.getItem(sk)||v;}catch(e){}if(![...ch.querySelectorAll('button')].some(b=>b.dataset.v===v))v=v0;
-  ch.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.addEventListener('click',()=>{try{localStorage.setItem(sk,b.dataset.v);}catch(e){}if(b.dataset.v==='0'&&(k==='cmtv'||k==='cmt'))try{speechSynthesis.cancel();}catch(e){}});});});
+  ch.querySelectorAll('button').forEach(b=>{b.classList.toggle('on',b.dataset.v===v);b.addEventListener('click',()=>{try{localStorage.setItem(sk,b.dataset.v);}catch(e){}if(b.dataset.v==='0'&&(k==='cmtv'||k==='cmt'))try{speechSynthesis.cancel();}catch(e){}if(k==='cmtv'&&b.dataset.v!=='0'){const L=UI_T.cm.test;cmtSpeak(L[(Math.random()*L.length)|0],b.dataset.v);}});});});
 let GFXA=false,GFXL=matchMedia('(pointer:coarse)').matches?2:1;
 function applyGfx(v){const pr=window.devicePixelRatio||1;GFXA=String(v)==='0';const lv=GFXA?GFXL:(+v||1);st.gfx=lv;renderer.setPixelRatio(lv===3?1:lv===2?Math.min(pr,1.5):Math.min(pr,2));
   sun.shadow.radius=lv===1?3:lv===2?1.6:1;WQ.value=lv===3?0:1; /* weiche Schattenkanten: Hoch weich, Mittel leicht, Niedrig hart */
@@ -4023,7 +4023,7 @@ function frame(now){
       }
       const still=!st.drill&&projs.length===0&&holes.length===0&&mets.length===0&&!st.met&&!props.some(b=>b.fuse>0)&&worms.every(o=>!o.alive||o.onGround);
       st.wait=still?st.wait+dt:0;
-      if(st.wait>((st.kE||st.kS)?3.4:st.dmgTurn?2.0:1.4)){if(!st.mc){st.mc=1;if(!st.dmgTurn&&w.alive&&!['tel','min','bor'].includes(WEAPONS[st.wp].id))say(w,'miss','#ffb86b');}if(!st.retreated&&!st.cpuTurn&&w.alive&&!st.fused){st.retreated=true;st.noFire=true;st.phase='aim';st.t=5;st.wait=0;toast(UI_T.toast.retreat(st.dmgTurn));}else endTurn();}
+      if(st.wait>((st.kE||st.kS)?3.4:st.dmgTurn?2.0:1.4)){if(!st.mc){st.mc=1;if(!st.dmgTurn&&w.alive&&!['tel','min','bor'].includes(WEAPONS[st.wp].id)){say(w,'miss','#ffb86b');if(rnd()<.6)cmt('miss');}}if(!st.retreated&&!st.cpuTurn&&w.alive&&!st.fused){st.retreated=true;st.noFire=true;st.phase='aim';st.t=5;st.wait=0;toast(UI_T.toast.retreat(st.dmgTurn));}else endTurn();}
     }
     if(st.mode==='play')updateHud();
   }
@@ -4205,6 +4205,26 @@ addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat&&(st.mode!=='play'|
 $('credList').innerHTML=UI_T.cred.map(t=>'<li>'+t+'</li>').join('');
 $('ver').addEventListener('click',()=>{$('credits').hidden=false;});$('credOk').addEventListener('click',()=>{$('credits').hidden=true;});
 function openHelp(){const hp=padList().length>0,tc=matchMedia('(pointer:coarse)').matches,T=hp?UI_T.helpPad():tc?UI_T.helpTouch:UI_T.helpKey,G=UI_T.helpGoal;$('helpT').textContent=UI_T.helpBtn;$('helpGrid').innerHTML='<div><b>'+G[0]+'</b>'+G[1]+'</div>'+[['helpMove','move'],['helpAim','aim'],['helpFire','fire'],['helpWeap','weap'],['helpCam','cam']].map(a=>'<div><b>'+UI_T[a[0]]+'</b>'+T[a[1]]+'</div>').join('');$('help').hidden=false;}
+/* Kommentator-Sprüche (cmt(k)), Stimm-Typen siehe CMV */
+UI_T.cm={
+ kill:['Und tschüss, die Party ist für dich vorbei!','Raus aus der Party!','Abschuss! Sauber gemacht!','Der war schon angezählt!','Ab nach Hause!','Gute Nacht, Partygast!','Der Türsteher hat entschieden: Du bist raus!','Und weg ist er! Hat eh keiner eingeladen!','Das war\'s mit Tanzen!','Der braucht jetzt erst mal ein Taxi!','Kein Kater morgen, versprochen!'],
+ own:['Eigentor! Autsch!','Das war wohl nicht der Plan!','Selbst ist die Figur!','Party-Panne! Freundliches Feuer!','Mit Freunden wie dir braucht man keine Feinde!','Hat da jemand zu tief ins Glas geschaut?','Teamgeist sieht anders aus!','Bitte nicht die eigenen Gäste sprengen!','Peinlich, peinlich!'],
+ water:['Ab in den Pool!','Arschbombe, und weg!','Platsch! Poolparty für einen!','Schwimmen kann der nicht!','Seepferdchen nicht bestanden!','Blubb, blubb, tschüss!','Badehose vergessen? Egal!','Der taucht so schnell nicht wieder auf!'],
+ multi:['Mehrfachtreffer! Die Party kocht!','Zwei auf einen Streich!','Was für ein Wurf!','Gruppenkuscheln mit Sprengstoff!','Rabatt! Mehrere auf einmal!','Die Tanzfläche wird geräumt!'],
+ big:['KABOOM! Was für ein Brummer!','Autsch, das saß!','Das hat gerummst!','Das spürt der noch nächste Woche!','Volltreffer mitten ins Partyherz!','Der hört jetzt nur noch Piepen!','Uiuiui, das gibt blaue Flecken!'],
+ close:['Haarscharf! Der hängt am seidenen Faden!','Knapp überlebt! Noch ein Hauch Leben!','Der pfeift aus dem letzten Loch!','Nur noch ein Lufthauch und er ist weg!'],
+ last:['Nur noch einer übrig! Jetzt wird\'s eng!','Der Letzte macht das Licht aus!','Allein auf der Tanzfläche!','Einer hält noch die Stellung!'],
+ out:['Ein ganzes Team ist raus!','Das Team kann nach Hause gehen!','Komplett weggefegt!','Das Team hat die Party verlassen!'],
+ miss:['Daneben! Aber schön laut!','Knapp vorbei ist auch daneben!','Das war ein Warnschuss, oder?','Die Landschaft sagt danke!','Ziel verfehlt, Gras getroffen!','Hat da jemand geschielt?','Man trifft sich immer zweimal! Vielleicht.'],
+ crate:['Ein Geschenk! Was da wohl drin ist?','Auspacken! Neues Spielzeug!','Geschenk geschnappt!','Oh, Nachschub für die Party!'],
+ heal:['Ein Snack für zwischendurch!','Frisch gestärkt zurück auf die Tanzfläche!','Energie getankt!'],
+ sd:['Das Wasser steigt! Das Party-Finale beginnt!','Party-Finale! Jetzt gibt es kein Zurück!','Füße hoch, das Wasser kommt!'],
+ sdM:['Meteoritenalarm! Das Party-Finale beginnt!','Party-Finale! Jetzt regnet es Meteoriten!','Helm auf! Es regnet Steine!'],
+ win:['Die Party hat einen Sieger!','Ein verdienter Sieg!','Was für ein Finale!','Die Gewinner bleiben, der Rest räumt auf!','Sieger der Nacht!','Champagner! Äh, Brause!'],
+ draw:['Unentschieden! Die Party ist leer!','Alle raus! Das gibt es selten!','Keiner übrig! Wer räumt jetzt auf?'],
+ test:['Test, Test! Hier spricht eure Party-Stimme!','Mikro an! Lasst es krachen!','Hallo Partyvolk!']
+};
+Object.assign(UI_T.s,{cmtVoice:'Kommentator-Stimme',vOff:'Aus',vRep:'Reporter',vDj:'DJ',vSqk:'Piepsi',vBot:'Roboter'});
 document.querySelectorAll('[data-t]').forEach(e=>{const v=UI_T.s[e.dataset.t];if(v!=null)e.textContent=v;});
 /* Teamnamen: zufällige Party-Namen ohne Doppelte (Würfel auf der Team-Karte würfelt neu) */
 function teamName(i){const t=TEAMS[i],used=TEAMS.filter((o,j)=>j!==i).map(o=>o.def),free=UI_T.teamNames.filter(n=>!used.includes(n)&&n!==t.def),n=free.length?free[(Math.random()*free.length)|0]:'Team '+(i+1);t.def=t.label=n;$('tn'+i).placeholder=n;}
