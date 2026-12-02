@@ -382,13 +382,13 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-02i-r187</div>
+    <div id="ver">v2026-12-02j-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
 <button id="fsBtn" type="button" aria-label="Vollbild"><svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button id="muteBtn" type="button" aria-label="Ton an/aus">🔊</button><div id="padhint" hidden></div><div id="rot"><div class="ri">📱</div><div data-t="rotate">Bitte das Handy quer halten</div></div>
   <div id="pause" class="overlay" hidden><div class="card"><h1 data-t="pause">Pause</h1><div class="btns"><button id="pResume" data-t="resume">Weiter</button><button id="pRestart" class="alt" data-t="restart">Neustart</button><button id="pSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="pMenu" class="alt" data-t="toMenu">Zurück zum Menü</button></div></div></div>
-  <div id="settings" class="overlay" hidden><div class="card"><h1 data-t="settings">Einstellungen</h1><div class="optgrid"><div class="opt"><span>Musik</span><input type="range" class="vol" data-k="m" min="0" max="100" value="100" aria-label="Musik-Lautstärke"></div><div class="opt"><span>Soundeffekte</span><input type="range" class="vol" data-k="s" min="0" max="100" value="100" aria-label="Soundeffekte-Lautstärke"></div><div class="opt"><span>Meteoritenregen</span><div class="chips" data-k="meteor"><button type="button" data-v="1">An</button><button type="button" data-v="0" class="on">Aus</button></div></div><div class="opt"><span data-t="ttOpt">Zugzeit</span><div class="chips" data-k="tt"><button type="button" data-v="20">20 s</button><button type="button" data-v="30">30 s</button><button type="button" data-v="45" class="on">45 s</button><button type="button" data-v="60">60 s</button><button type="button" data-v="90">90 s</button><button type="button" data-v="120">120 s</button><button type="button" data-v="0">&infin;</button></div></div><div class="opt"><span data-t="sdOpt">Party-Finale</span><div class="chips" data-k="sd"><button type="button" data-v="1" class="on">Beides</button><button type="button" data-v="w">Wasser</button><button type="button" data-v="m">Meteore</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Starke Items erst später</span><div class="chips" data-k="late"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Kommentator</span><div class="chips" data-k="cmt"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span data-t="cmtVoice">Kommentator-Stimme</span><div class="chips" data-k="cmtv"><button type="button" data-v="0" data-t="vOff">Aus</button><button type="button" data-v="1" class="on" data-t="vRep">Reporter</button><button type="button" data-v="2" data-t="vDj">DJ</button><button type="button" data-v="3" data-t="vSqk">Piepsi</button><button type="button" data-v="4" data-t="vBot">Roboter</button></div></div><div class="opt"><span>Comic-Look</span><div class="chips" data-k="comic"><button type="button" data-v="1">An</button><button type="button" data-v="0" class="on">Aus</button></div></div><div class="opt"><span>Stick-Empfindlichkeit: <b id="vss">100%</b></span><input type="range" class="sens" data-k="ss" min="25" max="200" step="5" value="100" aria-label="Stick-Empfindlichkeit"></div><div class="opt"><span>Maus-Empfindlichkeit: <b id="vms">100%</b></span><input type="range" class="sens" data-k="ms" min="25" max="200" step="5" value="100" aria-label="Maus-Empfindlichkeit"></div><div class="opt"><span>Y-Achse invertieren</span><div class="chips" data-k="invy"><button type="button" data-v="0" class="on">Aus</button><button type="button" data-v="1">An</button></div></div><div class="opt"><span>Grafik</span><div class="chips" data-k="gfx"><button type="button" data-v="0">Auto</button><button type="button" data-v="1" class="on">Hoch</button><button type="button" data-v="2">Mittel</button><button type="button" data-v="3">Niedrig</button></div></div><div class="opt"><span>Vibration</span><div class="chips" data-k="vib"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Fallschaden beendet den Zug</span><div class="chips" data-k="fall"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Zielhilfe</span><div class="chips" data-k="aim"><button type="button" data-v="0" class="on">Aus</button><button type="button" data-v="2">Ein</button></div></div><div class="opt"><span>Flugbahn vor dem Laden</span><div class="chips" data-k="pre"><button type="button" data-v="1" class="on">Aus</button><button type="button" data-v="2">An</button></div></div><div class="opt"><span>Blut &amp; Verkohlung</span><div class="chips" data-k="gore"><button type="button" data-v="0">Aus</button><button type="button" data-v="1" class="on">Wenig</button><button type="button" data-v="2">Brutal</button></div></div></div><div class="btns"><button id="sBack" type="button">Zurück</button></div></div></div>
+  <div id="settings" class="overlay" hidden><div class="card"><h1 data-t="settings">Einstellungen</h1><div class="optgrid"><div class="opt"><span>Musik</span><input type="range" class="vol" data-k="m" min="0" max="100" value="100" aria-label="Musik-Lautstärke"></div><div class="opt"><span>Soundeffekte</span><input type="range" class="vol" data-k="s" min="0" max="100" value="100" aria-label="Soundeffekte-Lautstärke"></div><div class="opt"><span>Meteoritenregen</span><div class="chips" data-k="meteor"><button type="button" data-v="1">An</button><button type="button" data-v="0" class="on">Aus</button></div></div><div class="opt"><span data-t="ttOpt">Zugzeit</span><div class="chips" data-k="tt"><button type="button" data-v="20">20 s</button><button type="button" data-v="30">30 s</button><button type="button" data-v="45" class="on">45 s</button><button type="button" data-v="60">60 s</button><button type="button" data-v="90">90 s</button><button type="button" data-v="120">120 s</button><button type="button" data-v="0">&infin;</button></div></div><div class="opt"><span data-t="sdOpt">Party-Finale</span><div class="chips" data-k="sd"><button type="button" data-v="1" class="on">Beides</button><button type="button" data-v="w">Wasser</button><button type="button" data-v="m">Meteore</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Starke Items erst später</span><div class="chips" data-k="late"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span data-t="cmtOpt">Kommentator</span><div class="chips" data-k="cmt"><button type="button" data-v="0" data-t="vOff">Aus</button><button type="button" data-v="2" data-t="cLess">Wenig</button><button type="button" data-v="1" class="on" data-t="cNorm">Normal</button><button type="button" data-v="3" data-t="cMore">Viel</button></div></div><div class="opt"><span data-t="cmtVoice">Kommentator-Stimme</span><div class="chips" data-k="cmtv"><button type="button" data-v="0" data-t="vOff">Aus</button><button type="button" data-v="1" class="on" data-t="vRep">Reporter</button><button type="button" data-v="2" data-t="vDj">DJ</button><button type="button" data-v="3" data-t="vSqk">Piepsi</button><button type="button" data-v="4" data-t="vBot">Roboter</button></div></div><div class="opt"><span>Comic-Look</span><div class="chips" data-k="comic"><button type="button" data-v="1">An</button><button type="button" data-v="0" class="on">Aus</button></div></div><div class="opt"><span>Stick-Empfindlichkeit: <b id="vss">100%</b></span><input type="range" class="sens" data-k="ss" min="25" max="200" step="5" value="100" aria-label="Stick-Empfindlichkeit"></div><div class="opt"><span>Maus-Empfindlichkeit: <b id="vms">100%</b></span><input type="range" class="sens" data-k="ms" min="25" max="200" step="5" value="100" aria-label="Maus-Empfindlichkeit"></div><div class="opt"><span>Y-Achse invertieren</span><div class="chips" data-k="invy"><button type="button" data-v="0" class="on">Aus</button><button type="button" data-v="1">An</button></div></div><div class="opt"><span>Grafik</span><div class="chips" data-k="gfx"><button type="button" data-v="0">Auto</button><button type="button" data-v="1" class="on">Hoch</button><button type="button" data-v="2">Mittel</button><button type="button" data-v="3">Niedrig</button></div></div><div class="opt"><span>Vibration</span><div class="chips" data-k="vib"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Fallschaden beendet den Zug</span><div class="chips" data-k="fall"><button type="button" data-v="1" class="on">An</button><button type="button" data-v="0">Aus</button></div></div><div class="opt"><span>Zielhilfe</span><div class="chips" data-k="aim"><button type="button" data-v="0" class="on">Aus</button><button type="button" data-v="2">Ein</button></div></div><div class="opt"><span>Flugbahn vor dem Laden</span><div class="chips" data-k="pre"><button type="button" data-v="1" class="on">Aus</button><button type="button" data-v="2">An</button></div></div><div class="opt"><span>Blut &amp; Verkohlung</span><div class="chips" data-k="gore"><button type="button" data-v="0">Aus</button><button type="button" data-v="1" class="on">Wenig</button><button type="button" data-v="2">Brutal</button></div></div></div><div class="btns"><button id="sBack" type="button">Zurück</button></div></div></div>
   <div id="end" class="overlay" hidden>
     <div class="card">
       <h1 id="endTitle"></h1>
@@ -1116,7 +1116,8 @@ function trackTick(off,dk,tn){ /* aus musicTick: Zielwert setzen */
 function trackRun(){ /* eigener Takt, weil musicTick bei angehaltenem Ton nicht läuft */
   if(!TRKA)return;const on=AC&&AC.state==='running'&&!muted;
   if(!on){if(!TRKA.paused)TRKA.pause();trkV=0;return;}
-  const g=trkT*trkDk*.15*VOL.m;trkV+=(g-trkV)*(trkDk<1?.5:.2);TRKA.volume=Math.max(0,Math.min(1,trkV));
+  let sp_=1;try{if(window.speechSynthesis&&speechSynthesis.speaking)sp_=.4;}catch(e){} /* Kommentator spricht: Musik leiser */
+  const g=trkT*trkDk*.15*VOL.m*sp_;trkV+=(g-trkV)*(trkDk<1?.5:.2);TRKA.volume=Math.max(0,Math.min(1,trkV));
   if(TRKA.paused)TRKA.play().catch(()=>{});
 }
 let mTimer=null;
@@ -1659,9 +1660,9 @@ function teamBanner(t){const b=$('banner');b.textContent=UI_T.turnOf(t.label);b.
 const CMV={1:{rate:1.12,pitch:.75,g:'m'},2:{rate:1.45,pitch:1.05,g:'m'},3:{rate:1.2,pitch:1.85,g:'f'},4:{rate:.8,pitch:.1,g:'m'}};
 function cmtVoice(){const b=document.querySelector('.chips[data-k=cmtv] .on');return b?b.dataset.v:'1';}
 const cmtVC={};
-function cmtSpeak(line,v){
+function cmtSpeak(line,v,md){ /* md: 1 = aufgeregt (schneller, höher), -1 = gelangweilt (langsamer, tiefer) */
   try{const ss=window.speechSynthesis,P=CMV[v];if(!ss||!P||VOL.s<=0||muted)return;ss.cancel();
-    const u=new SpeechSynthesisUtterance(line);u.lang='de-DE';u.rate=P.rate;u.pitch=P.pitch;u.volume=Math.min(1,VOL.s);
+    const u=new SpeechSynthesisUtterance(line);u.lang='de-DE';u.rate=P.rate*(md>0?1.12:md<0?.85:1);u.pitch=Math.max(0,Math.min(2,P.pitch+(md>0?.22:md<0?-.18:0)));u.volume=Math.min(1,VOL.s);
     if(!cmtVC[P.g]){const vs=ss.getVoices().filter(x=>/^de/i.test(x.lang));
       if(vs.length){const re=P.g==='f'?/female|frau|hedda|katja|anna|petra|marlene|vicki|seraphina|amala/i:/(^|[^e])male|stefan|conrad|killian|markus|hans|florian|yannick/i;cmtVC[P.g]=vs.find(x=>re.test(x.name))||(P.g==='f'&&vs[1])||vs[0];}}
     if(cmtVC[P.g])u.voice=cmtVC[P.g];ss.speak(u);}catch(e){}
@@ -1673,9 +1674,16 @@ const cmtEl=document.createElement('div');cmtEl.id='cmt';$('game').appendChild(c
 const CMP={win:3,draw:3,sd:3,sdM:3,start:3,kill:2,own:2,self:2,water:2,ownWater:2,out:2,last:2,multi:2,double:2,triple:2,first:2,snipe:2,underdog:2,
  turn:0,cpu:0,wind:0,lowhp:0,hurry:0,sleep:0,boring:0,fire:0,drop:0,skip:0};
 let cmtBusy=0,cmtCurP=-1,cmtQ=null;
+/* Wie oft (Normal; Viel = ×1,7): Zufallsanteil je Anlass. Betonung: CMH aufgeregt, CML gelangweilt. Regler chips data-k=cmt: 0 aus, 2 wenig, 1 normal, 3 viel */
+const CMCH={turn:.55,cpu:.55,fire:.45,drop:.5,crate:.6,heal:.6,hit:.5,miss:.6,hurry:.7};
+const CMH={kill:1,own:1,self:1,water:1,ownWater:1,out:1,multi:1,double:1,triple:1,first:1,snipe:1,underdog:1,big:1,win:1,sd:1,sdM:1,start:1};
+const CML={boring:1,sleep:1,skip:1,lowhp:1};
+function cmtLevel(){const b=document.querySelector('.chips[data-k=cmt] .on');return b?+b.dataset.v:1;}
 function cmt(k,ctx){
-  if(!chipOn('cmt')||!UI_T.cm[k])return;
+  const lv=cmtLevel();if(!lv||!UI_T.cm[k])return;
   const p=CMP[k]!==undefined?CMP[k]:k.startsWith('w_')?0:1,now=Date.now();
+  if(lv===2&&p<2)return; /* Wenig: nur Abschüsse, Finale, Sieg */
+  {const c=CMCH[k]!==undefined?CMCH[k]:k.startsWith('w_')?CMCH.fire:1;if(c<1&&rnd()>=(lv===3?Math.min(1,c*1.7):c))return;}
   if(now>=cmtBusy||p>=3||(p>=2&&p>cmtCurP)){cmtPlay(k,ctx,p);return;}
   if(!cmtQ||p>=cmtQ.p)cmtQ={k,ctx,p,t:now};
 }
@@ -1686,8 +1694,8 @@ function cmtPlay(k,ctx,p){
   const line=L[i].replace(/\{(\w)\}/g,(m,c)=>ctx&&ctx[c]!=null?ctx[c]:'');
   cmtEl.textContent='🎙️ '+line;cmtEl.classList.remove('show');void cmtEl.offsetWidth;cmtEl.classList.add('show');
   const v=cmtVoice(),P=CMV[v],spk=P&&VOL.s>0&&!muted&&!!window.speechSynthesis;
-  cmtSpeak(line,v);cmtCurP=p;
-  cmtBusy=Date.now()+(spk?Math.max(1700,line.length*72/P.rate)+450:2300);
+  const md=CMH[k]?1:CML[k]?-1:0;cmtSpeak(line,v,md);cmtCurP=p;
+  cmtBusy=Date.now()+(spk?Math.max(1700,line.length*72/(P.rate*(md>0?1.12:md<0?.85:1)))+450:2300);
   if(cmtQ&&cmtQ.p<=p)cmtQ=null;
 }
 function cmtTick(){
@@ -1859,7 +1867,7 @@ function hurt(w,dmg,dir,f){if(w===st.worm&&dmg>=3)rumble(120,Math.min(.9,.25+dmg
   {const at=st.worm,cx={n:w.name,a:at?at.name:'',t:w.team.label};
    if(w.hp>0&&dir&&!st.metHit&&at&&w.team===at.team&&dmg>=5)cmt(w===at?'selfHit':'teamHit',cx);
    else if(w.hp>0&&dmg>=40)cmt('big',cx);else if(w.hp>0&&w.hp<=5&&dmg>=8)cmt('close',cx);
-   else if(w.hp>0&&dmg>=20&&dir&&rnd()<.5)cmt('hit',cx);}if(w.hp>0&&dmg>=8)say(w,'hit','#ff9a8a');
+   else if(w.hp>0&&dmg>=20&&dir)cmt('hit',cx);}if(w.hp>0&&dmg>=8)say(w,'hit','#ff9a8a');
   {const at=st.worm;if(w.hp>0&&dmg>=15&&at&&at!==w&&at.alive&&at.team!==w.team&&!st.metHit)setTimeout(()=>{if(st.mode==='play')say(at,'win','#9dff9d');},650);}
   if(w.hp<=0)kill(w,false);
 }
@@ -2207,7 +2215,7 @@ function fire(){
   if(st.rope)releaseRope();
   if(lockedW(W)){toast(UI_T.toast.lateR(W.name,LATE_R));return;}
   if(am&&W.id in am){if(am[W.id]<=0){toast(UI_T.toast.noAmmo);return;}am[W.id]--;}
-  (st.pT=st.pT||{})[st.team]=st.pitch;w.yaw=st.ay;if(rnd()<.45)cmt(UI_T.cm["w_"+W.id]?"w_"+W.id:"fire",{n:w.name,w:W.name});if(rnd()<.5||!say(w,'aim'))floatText(SAY[W.id]||'',w.pos.clone().add(new V3(0,3.2,0)),'#ffffff');
+  (st.pT=st.pT||{})[st.team]=st.pitch;w.yaw=st.ay;cmt(UI_T.cm["w_"+W.id]?"w_"+W.id:"fire",{n:w.name,w:W.name});if(rnd()<.5||!say(w,'aim'))floatText(SAY[W.id]||'',w.pos.clone().add(new V3(0,3.2,0)),'#ffffff');
   if(W.id==='sho'||W.id==='sni'){const sn=W.id==='sni';
     S3('shotgun',mz,55);muzzleFx(mz,dir,W.id);w.rec=1;
     for(let k=0;k<5;k++){
@@ -3072,7 +3080,7 @@ function maybeCrate(){
     if(hAt(x,z)>WATER+1.6){
       const hp=rnd()<.5,m=crateModel(hp);
       m.position.set(x,55,z);gameGroup.add(m);
-      crates.push({pos:m.position,m,hp,vy:0});toast(UI_T.toast.crate(hp));if(rnd()<.5)cmt('drop');return;
+      crates.push({pos:m.position,m,hp,vy:0});toast(UI_T.toast.crate(hp));cmt('drop');return;
     }
   }
 }
@@ -3096,7 +3104,7 @@ function updateExtras(dt){
     if(c.pos.y<WATER){gameGroup.remove(c.m);crates.splice(i,1);continue;}
     for(const w of worms){
       if(!w.alive||Math.hypot(w.pos.x-c.pos.x,w.pos.z-c.pos.z)>1.6||Math.abs(w.pos.y+.6-c.pos.y)>2)continue;
-      if(rnd()<.6)cmt(c.hp?'heal':'crate');if(c.hp){w.hp=Math.min(100,w.hp+30);updateInjury(w);floatText('+30',w.pos.clone().add(new V3(0,2,0)),'#7dff8a');}
+      cmt(c.hp?'heal':'crate');if(c.hp){w.hp=Math.min(100,w.hp+30);updateInjury(w);floatText('+30',w.pos.clone().add(new V3(0,2,0)),'#7dff8a');}
       else{
         const ids=['hol','dyn','air','ban','min','pun','she','sni','tel','bor','bho'],id=ids[(rnd()*ids.length)|0],am=st.ammo[TEAMS.indexOf(w.team)];
         if(am){am[id]=(am[id]||0)+1;}floatText('+1 '+WEAPONS.find(x=>x.id===id).name,w.pos.clone().add(new V3(0,2,0)),'#ffe08a');
@@ -3281,7 +3289,7 @@ function startTurn(){releaseRope();wMenuClose();
   if(sdOn()&&st.turns>st.n*5*st.nt){const fw=sdW(),fm=sdM();if(fw)st.waterT=Math.min(22,st.waterT+1);if(st.turns===st.n*5*st.nt+1)setTimeout(()=>cmt(fw?'sd':'sdM')||toast(UI_T.toast.sdArm(TH.liqC,fw,fm)),1300);if(fm)armageddon();}
   {const w0=st.worm,cx={n:w0.name,t:TEAMS[st.team].label,h:Math.round(w0.hp)},ft=st.firstTurn;
    setTimeout(()=>{if(st.mode!=="play"||st.worm!==w0)return;
-    if(ft)cmt("start",cx);else if(st.dry>=3){st.dry=0;cmt("boring",cx);}else if(w0.hp<=25)cmt("lowhp",cx);else if(st.wlen>6.5&&rnd()<.6)cmt("wind",cx);else if(rnd()<.55)cmt(st.cpuTurn?"cpu":"turn",cx);},1100);}
+    if(ft)cmt("start",cx);else if(st.dry>=3){st.dry=0;cmt("boring",cx);}else if(w0.hp<=25)cmt("lowhp",cx);else if(st.wlen>6.5&&rnd()<.6)cmt("wind",cx);else cmt(st.cpuTurn?"cpu":"turn",cx);},1100);}
   {const am=st.ammo&&st.ammo[st.team],cw=WEAPONS[st.wp];if(am&&cw.id in am&&am[cw.id]<=0)st.wp=0;if(lockedW(cw))st.wp=0;}toast(st.firstTurn?st.mapName:UI_T.toast.turn(w.name));st.firstTurn=false;maybeCrate();
   {const inp=TEAMS[st.team].input;if(/^\d$/.test(inp)&&!padList()[+inp])setTimeout(()=>toast(UI_T.toast.padMiss(+inp+1)),1400);}
   if(st.cpuTurn)planAI();
@@ -4028,7 +4036,7 @@ function frame(now){
     if(st.phase==='aim'&&!st.cpuTurn&&!paused&&!st.free&&keys.Backspace){st.bsH=(st.bsH||0)+rdt;if(st.bsH>=1){st.bsH=-99;endTurn();}}else if(!keys.Backspace||st.bsH<0&&!keys.Backspace)st.bsH=0;
     if(keys.KeyQ){camYaw+=1.8*dt;st.rc=0;}if(keys.KeyE){camYaw-=1.8*dt;st.rc=0;}
     if(st.phase==='aim'){
-      {const t0=st.t;st.t-=dt;if(t0>5&&st.t<=5&&st.tt>=15&&!st.cpuTurn&&rnd()<.7)cmt("hurry",{n:w.name});}
+      {const t0=st.t;st.t-=dt;if(t0>5&&st.t<=5&&st.tt>=15&&!st.cpuTurn)cmt("hurry",{n:w.name});}
       if(!w.alive){st.phase='fire';st.charging=false;st.power=0;st.noFire=true;st.retreated=true;st.wait=0;} /* Tod im Zug (Wasser, Sturz): erst kurz wirken lassen, dann nächster Zug */
       else if(st.t<=0)endTurn();
       else if(st.cpuTurn)updateAI(dt);
@@ -4049,7 +4057,7 @@ function frame(now){
       }
       const still=!st.drill&&projs.length===0&&holes.length===0&&mets.length===0&&!st.met&&!props.some(b=>b.fuse>0)&&worms.every(o=>!o.alive||o.onGround);
       st.wait=still?st.wait+dt:0;
-      if(st.wait>((st.kE||st.kS)?3.4:st.dmgTurn?2.0:1.4)){if(!st.mc){st.mc=1;if(!st.dmgTurn&&w.alive&&!['tel','min','bor'].includes(WEAPONS[st.wp].id)){say(w,'miss','#ffb86b');if(rnd()<.6)cmt('miss');}}if(!st.retreated&&!st.cpuTurn&&w.alive&&!st.fused){st.retreated=true;st.noFire=true;st.phase='aim';st.t=5;st.wait=0;toast(UI_T.toast.retreat(st.dmgTurn));}else endTurn();}
+      if(st.wait>((st.kE||st.kS)?3.4:st.dmgTurn?2.0:1.4)){if(!st.mc){st.mc=1;if(!st.dmgTurn&&w.alive&&!['tel','min','bor'].includes(WEAPONS[st.wp].id)){say(w,'miss','#ffb86b');cmt('miss');}}if(!st.retreated&&!st.cpuTurn&&w.alive&&!st.fused){st.retreated=true;st.noFire=true;st.phase='aim';st.t=5;st.wait=0;toast(UI_T.toast.retreat(st.dmgTurn));}else endTurn();}
     }
     if(st.mode==='play')updateHud();
   }
@@ -4287,7 +4295,7 @@ UI_T.cm={
  w_bor:['Der Bohrer! Ab in den Untergrund!','Bohren statt ballern!','Ab nach unten!'],
  w_bho:['Ein Schwarzes Loch! Alles wird eingesaugt!','Bloß nicht zu nah ran!','Das saugt alles weg!']
 };
-Object.assign(UI_T.s,{cmtVoice:'Kommentator-Stimme',vOff:'Aus',vRep:'Reporter',vDj:'DJ',vSqk:'Piepsi',vBot:'Roboter'});
+Object.assign(UI_T.s,{cmtOpt:'Kommentator',cLess:'Wenig',cNorm:'Normal',cMore:'Viel',cmtVoice:'Kommentator-Stimme',vOff:'Aus',vRep:'Reporter',vDj:'DJ',vSqk:'Piepsi',vBot:'Roboter'});
 document.querySelectorAll('[data-t]').forEach(e=>{const v=UI_T.s[e.dataset.t];if(v!=null)e.textContent=v;});
 /* Teamnamen: zufällige Party-Namen ohne Doppelte (Würfel auf der Team-Karte würfelt neu) */
 function teamName(i){const t=TEAMS[i],used=TEAMS.filter((o,j)=>j!==i).map(o=>o.def),free=UI_T.teamNames.filter(n=>!used.includes(n)&&n!==t.def),n=free.length?free[(Math.random()*free.length)|0]:'Team '+(i+1);t.def=t.label=n;$('tn'+i).placeholder=n;}
