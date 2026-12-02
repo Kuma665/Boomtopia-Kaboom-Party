@@ -382,7 +382,7 @@ body{margin:0;background:var(--ink);color:var(--text);font:600 14px/1.4 var(--bo
 </svg></h1>
       <div class="optgrid"><div class="opt"><span data-t="teams">Teams</span><div class="chips" data-k="nt"><button type="button" data-v="2" class="on">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div></div><div class="opt"><span data-t="wormsPer">Figuren pro Team</span><div class="chips" data-k="n"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button><button data-v="4">4</button><button data-v="5">5</button><button data-v="6">6</button><button data-v="7">7</button><button data-v="8">8</button></div></div><div class="opt"><span data-t="map">Karte</span><div class="chips" data-k="map"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="island">Insel</button><button data-v="1" data-t="archi">Inselgruppe</button><button data-v="2" data-t="gorge">Schlucht</button><button data-v="3" data-t="spires">Felsnadeln</button></div></div><div class="opt"><span data-t="land">Landschaft</span><div class="chips" data-k="theme"><button data-v="-1" class="on" data-t="random">Zufall</button><button data-v="0" data-t="meadow">Wiese</button><button data-v="1" data-t="snow">Schnee</button><button data-v="2" data-t="desert">Wüste</button><button data-v="3" data-t="volcano">Vulkan</button></div></div><div class="opt" id="optdiff"><span data-t="cpuStr">Computer-Stärke</span><div class="chips" data-k="diff"><button type="button" data-v="0" data-t="easy">Einfach</button><button type="button" data-v="1" class="on" data-t="normal">Normal</button><button type="button" data-v="2" data-t="hard">Schwer</button></div></div><div class="opt" style="grid-column:1/-1"><span data-t="controller">Controller</span><div id="padtxt" data-t="noPad">keiner erkannt – Taste am Controller drücken</div></div></div><div class="tcards" id="tcards"></div><div class="btns"><button id="b2p" data-t="start">Spiel starten</button><button id="bSet" class="alt" type="button" data-t="settings">Einstellungen</button><button id="bHelp" class="alt" type="button" data-t="help">Anleitung</button></div>
           </div>
-    <div id="ver">v2026-12-02-r187</div>
+    <div id="ver">v2026-12-02b-r187</div>
   </div>
   <div id="help" class="overlay" hidden><div class="card"><h1 id="helpT" data-t="help">Anleitung</h1><div id="helpGrid"></div><div class="btns"><button id="helpOk" type="button" data-t="ok">OK</button></div></div></div>
   <div id="credits" class="overlay" hidden><div class="card"><h1 data-t="credits">Credits</h1><ul id="credList"></ul><div class="btns"><button id="credOk" type="button" data-t="ok">OK</button></div></div></div>
@@ -3238,7 +3238,7 @@ function ropePreview(){
   if(s){tmark.position.set(s.x,s.y,s.z);const k=.8+.08*Math.sin(clock*8);tmark.scale.set(k,k,1);tmark.visible=true;}
 }
 /* ---------- Runden ---------- */
-function startTurn(){releaseRope();
+function startTurn(){releaseRope();wMenuClose();
   st.sw=1.6;st.mc=0;st.kc=null;teamBanner(TEAMS[st.team]);
   S_('ding');if(st.mode==='play')S_('hey');
   st.optP=0;st.ti=-1;st.phase='aim';st.t=st.tt=turnLen();st.tc=0;st.power=0;st.charging=false;st.ai=null;
@@ -3269,7 +3269,7 @@ function turnSummary(){
   if(st.dS||st.kS)a.push('Eigenschaden '+Math.round(st.dS||0)+(st.kS?' · '+st.kS+(st.kS===1?' eigener Verlust':' eigene Verluste'):''));
   if(!a.length)return;const e=$('sumry');e.textContent='Zug-Bilanz: '+a.join(' · ');e.classList.remove('show');void e.offsetWidth;e.classList.add('show');
 }
-function endTurn(){turnSummary();
+function endTurn(){wMenuClose();turnSummary();
   const alive=ACT().map((t,i)=>i).filter(i=>aliveOf(i).length>0);
   if(alive.length<=1){endGame(alive.length?alive[0]:-1);return;}
   st.wpT[st.team]=st.wp;
@@ -3395,6 +3395,8 @@ const DESC=['Kraft laden, fliegt im Bogen, Wind wirkt · 48','Explodiert nach 3 
 SVGI.push(sv(`<ellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='#ff9a3a' stroke-width='3' transform='rotate(-20 16 16)'/><circle cx='16' cy='16' r='8' fill='#14101e' ${O}/><ellipse cx='16' cy='16' rx='14' ry='6' fill='none' stroke='#b06aff' stroke-width='2' stroke-dasharray='14 40' transform='rotate(-20 16 16)'/>`));CAT.push('#b06aff');DESC.push('Saugt alles an, frisst einen Krater, implodiert nach 4,6 s · 70');
 SVGI.push(sv(`<path d='M6 4 Q4 16 14 18' fill='none' stroke='#e6d2a0' stroke-width='3' stroke-linecap='round'/><path d='M14 18 Q24 20 22 28 M22 28 l5 -3 M22 28 l-4 -3' fill='none' stroke='#aab4bd' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/>`));CAT.push('#c9a066');DESC.push('Ans Gelände schießen, schwingen: W ranziehen, S ablassen, A/D pendeln, Enter loslassen');
 const wbox=$('weapons');
+/* Waffenmenü samt Controller-Rad schließen (Zugwechsel, Schuss, Zeit um): nichts bleibt in den nächsten Zug hinein offen */
+function wMenuClose(){if(!wbox.classList.contains('open')&&st.inv===undefined)return;wbox.classList.remove('open');st.inv=undefined;[...$('wlist').children].forEach(b=>b.classList.remove('cur'));try{wheel.hidden=true;$('inv').classList.remove('pw');}catch(e){}}
 /* Tabelle: Spaltenzahl aus der Waffenanzahl (immer max. 3 Zeilen, damit sie am Handy ins Bild passt) */
 /* Blättern: höchstens WPP Waffen pro Seite (Rad + Tabelle), wPg = aktuelle Seite */
 const WPP=24,WPG=Math.ceil(WEAPONS.length/WPP),wpN=p=>Math.min(WPP,WEAPONS.length-p*WPP);let wPg=0,wOpen=false;
@@ -3458,6 +3460,7 @@ function drawCompass(){
 }
 function updateHud(){
   if(hudDirty)renderHud();
+  if((st.phase!=='aim'||st.cpuTurn)&&wbox.classList.contains('open'))wMenuClose();
   const t=Math.ceil(Math.max(0,st.t));
   if(st.phase==='aim'){
     if(t!==st.tc){st.tc=t;$('time').textContent=t===Infinity?'∞':t;if(t<=5&&t>0)S_('tick');}
